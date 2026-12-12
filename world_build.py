@@ -268,7 +268,7 @@ h2{font-size:17px;margin:28px 0 10px}
 <div class="home"><a href="./index.html">← ダッシュボードへ戻る</a></div>
 <h1>🌐 世界の流れ</h1>
 <p class="lead">日々のニュースを{{NS}}本の大きな流れに振り分け、世界のどこで何が起き、どうつながっているかを地図で見ます。最新：{{TODAY}}</p>
-<div class="bar"><div class="seg" id="mode"><button data-m="flow">🌐 流れで見る</button><button data-m="co">🏢 企業のつながりで見る</button></div>
+<div class="bar"><div class="seg" id="mode"><button data-m="flow">🌐 流れで見る</button><button data-m="co">🏢 企業のつながりで見る</button></div><a href="./network.html" style="font-size:12.5px;margin-left:10px">→ 国内企業のつながり（1社中心の図）</a>
 <div class="seg" id="win"><button data-w="1">きょう</button><button data-w="7">7日</button><button data-w="30">30日</button></div>
 <div class="seg" id="zoom"><button data-z="world">世界</button><button data-z="asia">東アジア</button><button data-z="eu">欧州・中東</button><button data-z="am">米州</button></div></div>
 <div class="chips" id="chips"></div><div class="chips" id="kinds" style="display:none"></div>
