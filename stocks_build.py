@@ -22,6 +22,23 @@ BENCH = "1321"
 JP = re.compile(r"^\d{3}[0-9A-Z]$")
 
 
+
+try:
+    import network_build as _NB
+except Exception:
+    _NB = None
+_NET = {"out": ".", "idx": None}
+def _netlink(name, code=None):
+    """network.html にその企業があれば「🏢 つながり」チップを返す。"""
+    if not _NB: return ""
+    try:
+        if _NET["idx"] is None: _NET["idx"] = _NB.link_index(_NET["out"])
+        u = _NB.link_for(_NET["idx"], name, code)
+    except Exception:
+        return ""
+    return (f' <a class="netl" href="{html.escape(u)}" title="企業のつながり（network.html）で見る" style="font-size:11px;font-weight:400;text-decoration:none;'
+            f'border:1px solid #cbd5e1;border-radius:9px;padding:0 6px;color:#334155;white-space:nowrap;vertical-align:1px">🏢 つながり</a>') if u else ""
+
 def _p(o, n): return os.path.join(o, n)
 def _load(o, n, d):
     p = _p(o, n)
@@ -223,6 +240,7 @@ def _table(rows, link=True):
     tr = []
     for cd, name, txt, rr, (lab, lc), v in rows:
         nm = f'<a href="./stocks.html#s-{esc(cd)}">{esc(name)}</a>' if link else esc(name)
+        nm += _netlink(name, cd)
         tr.append(f'<tr><td>{nm}<div class="cd" style="font-size:11px;color:var(--sub)">{esc(cd)}</div></td><td>{esc(txt[:90])}</td>'
                   f'<td class="n {_cls(rr and rr["r1"])}">{_fmt(rr and rr["r1"])}</td><td class="n {_cls(rr and rr["ex"])}">{_fmt(rr and rr["ex"])}</td>'
                   f'<td><span class="lab" style="background:{lc}">{esc(lab)}</span></td><td>{esc((v or {}).get("outlook", ""))}</td></tr>')
@@ -231,6 +249,7 @@ def _table(rows, link=True):
 
 
 def render_stocks(outdir):
+    _NET["out"] = outdir; _NET["idx"] = None
     st = _load(outdir, "stocks.json", None)
     if not st: return 0
     cos = _load(outdir, "world_cos.json", {})
@@ -261,7 +280,7 @@ def render_stocks(outdir):
             x = rr["ex"] if rr["ex"] is not None else rr["r1"]
             big.append((abs(x), dt, cd, txt, rr, _label(tone, rr)))
     big.sort(reverse=True)
-    rk = "".join(f'<tr><td class="n">{esc(dt[5:])}</td><td><a href="#s-{esc(cd)}">{esc(st["names"].get(cd, {}).get("name", cd))}</a></td><td>{esc(txt[:80])}</td>'
+    rk = "".join(f'<tr><td class="n">{esc(dt[5:])}</td><td><a href="#s-{esc(cd)}">{esc(st["names"].get(cd, {}).get("name", cd))}</a>{_netlink(st["names"].get(cd, {}).get("name", ""), cd)}</td><td>{esc(txt[:80])}</td>'
                  f'<td class="n {_cls(rr["r1"])}">{_fmt(rr["r1"])}</td><td class="n {_cls(rr["ex"])}">{_fmt(rr["ex"])}</td><td class="n {_cls(rr["r5"])}">{_fmt(rr["r5"])}</td>'
                  f'<td><span class="lab" style="background:{lc}">{esc(lab)}</span></td></tr>' for _, dt, cd, txt, rr, (lab, lc) in big[:15])
     rank = ('<div class="card tw"><table><thead><tr><th>日付</th><th>銘柄</th><th>ニュース</th><th>当日</th><th>対日経</th><th>5日後</th><th>受け止め</th></tr></thead><tbody>' + rk + '</tbody></table></div>') if rk else '<p class="lead">データの蓄積待ちです。</p>'
@@ -288,7 +307,7 @@ def render_stocks(outdir):
                   + (f'<div class="vw"><span class="k">次の注目</span>{esc(v.get("watch", ""))}</div>' if v.get("watch") else ""))
         unit = "$" if us else "円"
         cards.append(f'<div class="card sc" id="s-{esc(cd)}" data-q="{esc(nm.get("name", ""))} {esc(cd)} {esc(nm.get("ind", ""))}" data-m="{"us" if us else "jp"}">'
-                     f'<h3><span>{esc(nm.get("name", cd))} <span class="cd">{esc(cd)}・{esc(nm.get("ind", ""))}</span></span></h3>'
+                     f'<h3><span>{esc(nm.get("name", cd))} <span class="cd">{esc(cd)}・{esc(nm.get("ind", ""))}</span>{_netlink(nm.get("name", ""), cd)}</span></h3>'
                      f'<div class="px"><span>{ser[-1][1]:,.1f}{unit}（{esc(ser[-1][0][5:])}）</span><span class="{_cls(r1)}">前日比 {_fmt(r1)}</span><span class="{_cls(r5)}">5日 {_fmt(r5)}</span><span class="{_cls(r20)}">{kn}日 {_fmt(r20)}</span></div>'
                      f'{_chart(st, cd, L)}{vw}<ul class="evl">{"".join(evl)}</ul></div>')
     body = f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -314,6 +333,7 @@ q.addEventListener('input',f);document.querySelectorAll('#mk button').forEach(b=
 
 
 def digest_block(d, outdir):
+    _NET["out"] = outdir; _NET["idx"] = None
     st = _load(outdir, "stocks.json", None)
     if not st: return ""
     cos = _load(outdir, "world_cos.json", {})

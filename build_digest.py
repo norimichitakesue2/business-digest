@@ -283,6 +283,7 @@ def _wtag(n):
     s=_WSM.get(w["s"]) if '_WSM' in globals() else None
     if not s: return ""
     return f' <a href="./world.html#s-{s["id"]}" style="font-size:11px;padding:0 7px;border-radius:9px;background:{s["color"]};color:#fff;text-decoration:none;white-space:nowrap;vertical-align:1px">{esc(s["name"])}</a>'
+_OUTDIR="."
 def render_daily(d):
     news=d.get("news",[]); comps=d.get("companies",[]); preds=d.get("preds",[]); DL=d["date_label"]
     has_flow=bool(d.get("flow") and d["flow"].get("nodes"))
@@ -316,10 +317,17 @@ def render_daily(d):
     secs.append(f'''<section id="news"><h2><span class="num">{num}</span>時事ニュース（全項目）</h2><p class="lead">見出しをクリックで、背景・サマリ・重要ポイント・今後の予測・勉強テーマを表示。{'（過去データのバックフィル版。フロー図・ポジ/ネガは当時未記録のため省略）' if backfill else ''}</p>{"".join(nitems)}</section>'''); num+=1
     if comps:
         ccards=[]
+        try:
+            import network_build as _NBd
+            _nidx=_NBd.link_index(_OUTDIR)
+        except Exception:
+            _NBd=None; _nidx=None
         for name,code,ind,cap,summ,pos,neg in comps:
+            _u=_NBd.link_for(_nidx,name,code) if _NBd else None
+            _nl=(f' <a href="{esc(_u)}" style="font-size:11px;text-decoration:none;border:1px solid #cbd5e1;border-radius:9px;padding:0 6px;color:#334155;white-space:nowrap">🏢 つながり</a>') if _u else ""
             pc="".join(f'<span class="pc">{esc(x.strip())}</span>' for x in pos.split("/") if x.strip())
             nc="".join(f'<span class="nc">{esc(x.strip())}</span>' for x in neg.split("/") if x.strip())
-            ccards.append(f'''<div class="ccard"><div class="chead"><span class="cname">{esc(name)}</span><span class="ccode">{esc(code)}</span></div>
+            ccards.append(f'''<div class="ccard"><div class="chead"><span class="cname">{esc(name)}{_nl}</span><span class="ccode">{esc(code)}</span></div>
   <div class="cmeta"><span class="cind">{esc(ind)}</span><span class="ccap">時価総額 {esc(cap)}</span></div>
   <p class="csumm">{esc(summ)}</p>
   <div class="cpn"><span class="lab pl">ポジ</span>{pc}</div>
@@ -1327,6 +1335,7 @@ except Exception as _e:
 if __name__=="__main__":
     data=json.load(open(sys.argv[1],encoding="utf-8"))
     outdir=sys.argv[2] if len(sys.argv)>2 else "."
+    _OUTDIR=outdir
     iso=data["date_iso"]
     out=os.path.join(outdir,f"digest_{iso}.html")
     wadd=(0,0)

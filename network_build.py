@@ -44,7 +44,7 @@ def _load(outdir, n, default):
     with open(p, encoding="utf-8") as f: return json.load(f)
 
 
-def render_network(outdir):
+def _collect(outdir):
     M = _load(outdir, "moves.json", [])
     C = _load(outdir, "world_cos.json", {})
     S = _load(outdir, "stocks.json", {"px": {}})
@@ -79,6 +79,35 @@ def render_network(outdir):
             nodes[n] = {"id": n, "c": x.get("c") or guess, "ind": x.get("ind", ""), "g": group_of(x.get("ind")),
                         "code": code, "lens": x.get("lens", ""), "px": px, "grp": x.get("grp", "")}
         links.append({"a": m["a"], "b": m["b"], "k": m["k"], "t": m["t"], "amt": m.get("amt", "—"), "d": m["date"], "s": m.get("s")})
+    return nodes, links, S
+
+
+def link_index(outdir):
+    """他ページからのリンク用: {"names":set(企業名), "codes":{コード:企業名}, "alias":{別名:正式名}}"""
+    try:
+        nodes, links, _ = _collect(outdir)
+    except Exception:
+        return {"names": set(), "codes": {}, "alias": {}}
+    codes = {}
+    for n in nodes.values():
+        c = n.get("code") or "—"
+        if c != "—" and n["c"] == "jp" or (c != "—" and c.isalpha()):
+            codes.setdefault(c, n["id"])
+    return {"names": set(nodes), "codes": codes, "alias": _load(outdir, "co_alias.json", {})}
+
+
+def link_for(idx, name, code=None):
+    """企業名（またはコード）が network.html にあれば、その企業を中心に開くURLを返す。無ければ None。"""
+    if not idx: return None
+    from urllib.parse import quote
+    n = idx["alias"].get(name, name)
+    if n not in idx["names"]:
+        n = idx["codes"].get(code or "")
+    return "./network.html#c=" + quote(n) if n else None
+
+
+def render_network(outdir):
+    nodes, links, S = _collect(outdir)
     if not links: return 0
     deg = {}
     for l in links:
@@ -93,7 +122,8 @@ def render_network(outdir):
             for x in (l["a"], l["b"]):
                 if nodes[x]["c"] == "jp": rec[x] = rec.get(x, 0) + 1
     start = max(rec, key=lambda k: (rec[k], deg[k])) if rec else max((n for n in nodes if nodes[n]["c"] == "jp"), key=lambda k: deg[k])
-    data = {"groups": [[g[0], g[1]] for g in GROUPS], "nodes": list(nodes.values()), "links": links, "asof": asof, "start": start}
+    stk = [c for c, v in S.get("names", {}).items() if c in S.get("px", {}) or v.get("mkt") == "us"]
+    data = {"groups": [[g[0], g[1]] for g in GROUPS], "nodes": list(nodes.values()), "links": links, "asof": asof, "start": start, "stk": stk}
     first = min(l["d"] for l in links)
     html = (TPL.replace("__DATA__", json.dumps(data, ensure_ascii=False))
             .replace("__RANGE__", first[5:].replace("-", "/") + "〜" + asof[5:].replace("-", "/"))
@@ -170,7 +200,9 @@ const KIND={inv:["出資・買収","#2563eb"],ally:["提携","#16a34a"],ord:["�
 const GCOL=["#7c3aed","#4f46e5","#0369a1","#0f766e","#0891b2","#ea580c","#a16207","#2563eb","#92400e","#16a34a","#db2777","#c026d3","#64748b"];
 const GN={};D.groups.forEach(([k,n],i)=>GN[k]={n,i});
 const byId={};D.nodes.forEach(n=>byId[n.id]=n);
-const st={per:999,scope:"all",sel:D.start,cell:null};
+const H0=(()=>{try{const m=location.hash.match(/^#c=(.+)$/);return m?decodeURIComponent(m[1]):null}catch(e){return null}})();
+const st={per:999,scope:"all",sel:(H0&&D.nodes.some(n=>n.id==H0))?H0:D.start,cell:null};
+const STK=new Set(D.stk||[]);
 const asof=new Date(D.asof),days=d=>(asof-new Date(d))/864e5;
 const $=s=>document.querySelector(s);const NS="http://www.w3.org/2000/svg";
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
@@ -214,7 +246,7 @@ function spark(n,dates){if(!n.px||n.px.length<3)return"";const P=n.px.map(p=>p[1
  return s+`<text x="0" y="${H+12}" font-size="10" fill="#6b7280">${n.px[0][0].slice(5)}</text><text x="${W}" y="${H+12}" font-size="10" fill="#6b7280" text-anchor="end">${n.px.at(-1)[0].slice(5)}　終値 ${P.at(-1).toLocaleString()}</text></svg>`}
 function panel(){const id=st.sel,n=byId[id];const mine=L().filter(l=>l.a==id||l.b==id).sort((a,b)=>b.d.localeCompare(a.d));
  $("#panel").innerHTML=`<p class="pn">${id}</p><p class="pm">${n.ind||"—"}${n.grp?"　"+n.grp:""}　${n.code&&n.code!="—"?"コード "+n.code:"非上場・海外"}</p>${n.lens?`<div class="lens">見方：${n.lens}</div>`:""}${n.grp?`<div class="sec">グループ：${n.grp}</div><div style="font-size:13px;line-height:1.8">${D.nodes.filter(x=>x.grp==n.grp&&x.id!=id).map(x=>co(x.id)).join("　")||"（記録中の他社なし）"}</div>`:""}
- ${n.px?`<div class="sec">株価（●＝動きがあった日）</div>${spark(n,new Set(mine.map(l=>l.d)))}`:""}
+ ${n.px?`<div class="sec">株価（●＝動きがあった日）</div>${spark(n,new Set(mine.map(l=>l.d)))}`:""}${STK.has(n.code)?`<div style="font-size:12.5px;margin:2px 0 4px"><a href="./stocks.html#s-${encodeURIComponent(n.code)}">📈 株価×ニュースでこの銘柄を見る →</a></div>`:""}
  <div class="sec">動きの履歴（${mine.length}件）</div>${mine.map(l=>{const o=l.a==id?l.b:l.a;return`<div class="mv" style="border-color:${KIND[l.k][1]}"><div class="h">${l.d.slice(5).replace("-","/")}　<span class="badge" style="background:${KIND[l.k][1]}">${KIND[l.k][0]}</span>${l.a==id?"→":"←"} ${co(o)}${l.amt&&l.amt!="—"?"　"+l.amt:""}</div>${l.t}</div>`}).join("")||"<div class='cs'>この期間はなし</div>"}`;}
 function matrix(){const ls=L();const rows=D.groups.map(g=>g[0]);const cols=[...rows,"ov"];const M={};
  const add=(r,c,l)=>{const k=r+"|"+c;(M[k]=M[k]||[]).push(l)};
@@ -236,7 +268,8 @@ function rank(){const ls=L();const m={};ls.forEach(l=>{[[l.a,l.b],[l.b,l.a]].for
  $("#rk").innerHTML=arr.map(([k,v],i)=>`<span class="n">${i+1}</span><span>${co(k)} <span style="color:#94a3b8;font-size:11.5px">${byId[k].ind}</span></span><span><span class="bar2" style="width:${v/mx*70}px;background:${GCOL[GN[byId[k].g].i]}"></span>${v}</span>`).join("");
  $("#stats").textContent=`日本企業 ${Object.keys(m).length}社・動き ${ls.length}件（〜${D.asof.slice(5).replace("-","/")}）`;}
 function bind(){document.querySelectorAll(".co[data-id]").forEach(e=>e.onclick=()=>select(e.dataset.id))}
-function select(id){st.sel=id;$("#q").value="";render();window.scrollTo({top:0,behavior:"smooth"})}
+function select(id){st.sel=id;$("#q").value="";try{history.replaceState(null,"","#c="+encodeURIComponent(id))}catch(e){}render();window.scrollTo({top:0,behavior:"smooth"})}
+window.addEventListener("hashchange",()=>{const m=location.hash.match(/^#c=(.+)$/);if(m){const id=decodeURIComponent(m[1]);if(byId[id]&&id!=st.sel){st.sel=id;render()}}});
 function render(){ego();panel();matrix();rank();bind()}
 ["per","scope"].forEach(id=>$("#"+id).querySelectorAll("button").forEach(b=>b.onclick=()=>{$("#"+id).querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");st[id]=id=="per"?+b.dataset.v:b.dataset.v;render()}));
 $("#names").innerHTML=D.nodes.map(n=>`<option value="${n.id}">`).join("");
