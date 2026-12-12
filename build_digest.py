@@ -517,14 +517,28 @@ def render_companies(outdir):
     comps=json.load(open(cp,encoding="utf-8")) if os.path.exists(cp) else []
     comps=sorted(comps,key=lambda r:(_num(r.get("cap","")))*-1)
     rows=[]
+    try:
+        import network_build as _NBc
+        _cidx=_NBc.link_index(outdir)
+    except Exception:
+        _NBc=None; _cidx=None
+    _sp=os.path.join(outdir,"stocks.json")
+    try:
+        _st=json.load(open(_sp,encoding="utf-8")) if os.path.exists(_sp) else {}
+    except Exception:
+        _st={}
+    _stk={c for c,v in _st.get("names",{}).items() if c in _st.get("px",{}) or v.get("mkt")=="us"}
+    _chip='font-size:11px;text-decoration:none;border:1px solid #cbd5e1;border-radius:9px;padding:0 6px;color:#334155;white-space:nowrap;margin-left:4px'
     for r in comps:
         ic=icolor(r.get("ind","")); nm=esc(r.get("name","")); cd=esc(r.get("code",""))
+        _u=_NBc.link_for(_cidx,r.get("name",""),r.get("code","")) if _NBc else None
+        _lk=(f'<a href="{esc(_u)}" style="{_chip}" title="企業のつながりで見る">🏢 つながり</a>' if _u else "")+(f'<a href="./stocks.html#s-{cd}" style="{_chip}" title="株価×ニュースで見る">📈 株価</a>' if r.get("code","") in _stk else "")
         cap=r.get("cap","—"); rev=r.get("revenue","—"); per=r.get("per","—"); pbr=r.get("pbr","—"); roe=r.get("roe","—")
         outlook=esc(r.get("outlook","") or "—"); ind=esc(r.get("ind",""))
         seen=f'{r.get("first","")}〜{r.get("last","")}'
         roecls=' class="neg"' if str(roe).startswith("-") else ''
-        rows.append(f'''<tr>
-   <td class="l" data-v="{esc(nm)}"><span class="cnm">{nm}</span><span class="ccd">{cd}</span></td>
+        rows.append(f'''<tr id="c-{nm}">
+   <td class="l" data-v="{esc(nm)}"><span class="cnm">{nm}</span><span class="ccd">{cd}</span>{_lk}</td>
    <td class="l" data-v="{ind}"><span class="itag" style="background:{ic}1a;color:{ic}">{ind}</span></td>
    <td data-v="{_num(cap)}">{esc(cap)}</td>
    <td data-v="{_num(rev)}">{esc(rev)}</td>
@@ -538,7 +552,7 @@ def render_companies(outdir):
     disc=('※ 財務数値は各社IR・公開金融情報サイト（IRBANK / Yahoo!ファイナンス / 株探 / みんかぶ 等）を基にした<b>概算・参考値</b>で、取得時点は2026年7月上旬です。市場変動により実値は変わります。最新値は各社IRでご確認ください。'
           '「売上高/収益」は事業により営業収益・売上収益・経常収益（銀行）を含みます。<b>非上場企業（OpenAI・Anthropic 等）はPER/PBR/ROEが存在しないため「—」</b>。キオクシア・ispace等は上場直後や赤字でPBR/ROEが極端値となるため参考値です。時価総額は特記なき場合は円、海外企業はドル/ユーロ/ウォン等の現地通貨表記です。')
     body=f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>企業分析ライブラリ｜ビジネスニュース・ダッシュボード</title><style>{CSS}{CSS_EXTRA}</style></head><body><div class="wrap">
+<title>企業分析ライブラリ｜ビジネスニュース・ダッシュボード</title><style>{CSS}{CSS_EXTRA} .ctbl tr:target td{{background:#fef9c3}} .ctbl tr{{scroll-margin-top:80px}}</style></head><body><div class="wrap">
  <header><div class="eyebrow">BUSINESS NEWS — COMPANY LIBRARY</div><h1>企業分析ライブラリ（累積）</h1>
    <div class="sub">これまでの日次ダイジェストに登場した企業を集約。主要財務指標＋今後の期待。全{len(comps)}社</div>
    <div class="home"><a href="./index.html">← ダッシュボードへ戻る</a></div></header>

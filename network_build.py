@@ -123,7 +123,15 @@ def render_network(outdir):
                 if nodes[x]["c"] == "jp": rec[x] = rec.get(x, 0) + 1
     start = max(rec, key=lambda k: (rec[k], deg[k])) if rec else max((n for n in nodes if nodes[n]["c"] == "jp"), key=lambda k: deg[k])
     stk = [c for c, v in S.get("names", {}).items() if c in S.get("px", {}) or v.get("mkt") == "us"]
-    data = {"groups": [[g[0], g[1]] for g in GROUPS], "nodes": list(nodes.values()), "links": links, "asof": asof, "start": start, "stk": stk}
+    # 企業分析ライブラリ（companies.json）の要約：名前→[時価総額,PER,PBR,ROE,今後の期待]
+    A = _load(outdir, "co_alias.json", {})
+    lib = {}
+    for r in _load(outdir, "companies.json", []):
+        nm = A.get(r.get("name", ""), r.get("name", ""))
+        key = nm if nm in nodes else next((n for n in nodes if r.get("code") not in (None, "", "—") and nodes[n].get("code") == r.get("code")), None)
+        if key:
+            lib[key] = [r.get("name", ""), r.get("cap", "—"), r.get("per", "—"), r.get("pbr", "—"), r.get("roe", "—"), (r.get("outlook") or "")[:160]]
+    data = {"groups": [[g[0], g[1]] for g in GROUPS], "nodes": list(nodes.values()), "links": links, "asof": asof, "start": start, "stk": stk, "lib": lib}
     first = min(l["d"] for l in links)
     html = (TPL.replace("__DATA__", json.dumps(data, ensure_ascii=False))
             .replace("__RANGE__", first[5:].replace("-", "/") + "〜" + asof[5:].replace("-", "/"))
@@ -246,7 +254,7 @@ function spark(n,dates){if(!n.px||n.px.length<3)return"";const P=n.px.map(p=>p[1
  return s+`<text x="0" y="${H+12}" font-size="10" fill="#6b7280">${n.px[0][0].slice(5)}</text><text x="${W}" y="${H+12}" font-size="10" fill="#6b7280" text-anchor="end">${n.px.at(-1)[0].slice(5)}　終値 ${P.at(-1).toLocaleString()}</text></svg>`}
 function panel(){const id=st.sel,n=byId[id];const mine=L().filter(l=>l.a==id||l.b==id).sort((a,b)=>b.d.localeCompare(a.d));
  $("#panel").innerHTML=`<p class="pn">${id}</p><p class="pm">${n.ind||"—"}${n.grp?"　"+n.grp:""}　${n.code&&n.code!="—"?"コード "+n.code:"非上場・海外"}</p>${n.lens?`<div class="lens">見方：${n.lens}</div>`:""}${n.grp?`<div class="sec">グループ：${n.grp}</div><div style="font-size:13px;line-height:1.8">${D.nodes.filter(x=>x.grp==n.grp&&x.id!=id).map(x=>co(x.id)).join("　")||"（記録中の他社なし）"}</div>`:""}
- ${n.px?`<div class="sec">株価（●＝動きがあった日）</div>${spark(n,new Set(mine.map(l=>l.d)))}`:""}${STK.has(n.code)?`<div style="font-size:12.5px;margin:2px 0 4px"><a href="./stocks.html#s-${encodeURIComponent(n.code)}">📈 株価×ニュースでこの銘柄を見る →</a></div>`:""}
+ ${n.px?`<div class="sec">株価（●＝動きがあった日）</div>${spark(n,new Set(mine.map(l=>l.d)))}`:""}${STK.has(n.code)?`<div style="font-size:12.5px;margin:2px 0 4px"><a href="./stocks.html#s-${encodeURIComponent(n.code)}">📈 株価×ニュースでこの銘柄を見る →</a></div>`:""}${(D.lib||{})[id]?(()=>{const L=D.lib[id];return `<div class="sec">企業分析</div><div style="font-size:12.5px;line-height:1.7;background:#f8fafc;border-radius:8px;padding:7px 9px">時価総額 ${L[1]}　PER ${L[2]}　PBR ${L[3]}　ROE ${L[4]}${L[5]?`<div style="color:#475569;margin-top:3px">今後の期待：${L[5]}</div>`:""}<div style="margin-top:4px"><a href="./companies.html#c-${encodeURIComponent(L[0])}">📋 企業分析ライブラリで見る →</a></div></div>`})():""}
  <div class="sec">動きの履歴（${mine.length}件）</div>${mine.map(l=>{const o=l.a==id?l.b:l.a;return`<div class="mv" style="border-color:${KIND[l.k][1]}"><div class="h">${l.d.slice(5).replace("-","/")}　<span class="badge" style="background:${KIND[l.k][1]}">${KIND[l.k][0]}</span>${l.a==id?"→":"←"} ${co(o)}${l.amt&&l.amt!="—"?"　"+l.amt:""}</div>${l.t}</div>`}).join("")||"<div class='cs'>この期間はなし</div>"}`;}
 function matrix(){const ls=L();const rows=D.groups.map(g=>g[0]);const cols=[...rows,"ov"];const M={};
  const add=(r,c,l)=>{const k=r+"|"+c;(M[k]=M[k]||[]).push(l)};
