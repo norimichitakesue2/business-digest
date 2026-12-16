@@ -68,6 +68,18 @@ table.mx{display:block;overflow-x:auto;max-width:100%}
  .sttab td:nth-child(2),table.uip-st td:nth-child(2),.sttab td:nth-child(5),table.uip-st td:nth-child(5),.sttab td:nth-child(6),table.uip-st td:nth-child(6){grid-column:1/-1}
  .sttab td:nth-child(6),table.uip-st td:nth-child(6){font-size:12px;color:#64748b}
 }
+/* dense flow diagrams (overall map, sector maps): faint lines, focus on hover */
+svg.dense .fe{opacity:.16;stroke-width:1.3;transition:opacity .12s}
+svg.dense .fe.fnew{opacity:.62;stroke-width:2}
+svg.dense .elab{display:none}
+svg.dense.hl .fe{opacity:.04}
+svg.dense.hl .fe.on{opacity:1;stroke-width:2.6}
+svg.dense.hl .elab.on{display:inline}
+svg.dense .fnode{transition:opacity .12s}
+svg.dense.hl .fnode{opacity:.28}
+svg.dense.hl .fnode.on{opacity:1}
+.uip-dnote{font-size:12px;color:#64748b;margin:6px 2px 0}
+.uip-dnote b{font-weight:600;color:#334155}
 /* stocks.html: first cards only + folded event lists */
 body:not(.uip-all) #cards .sc.uip-lim{display:none!important}
 .uip-more{display:block;margin:16px auto 0;border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:999px;padding:9px 22px;font-size:13px;font-weight:600;cursor:pointer}
@@ -140,6 +152,40 @@ SECTORS_JS = """
 </script>
 """
 
+FLOW_JS = """
+<script id="uip-flow">
+(function(){
+ var svgs=[].slice.call(document.querySelectorAll('svg.dense'));
+ if(!svgs.length) return;
+ svgs.forEach(function(sv){
+  var host=sv.parentNode; if(!host||host.querySelector(':scope > .uip-dnote')) return;
+  var n=document.createElement('div'); n.className='uip-dnote';
+  n.innerHTML='<b>濃い線</b>＝最近加わったつながり、<b>薄い線</b>＝それ以前。ボックスにカーソルを合わせるとそのつながりだけを表示し、クリック（スマホはタップ）で詳細を開きます。';
+  host.parentNode.insertBefore(n, host.nextSibling);
+ });
+ function clear(sv){ sv.classList.remove('hl'); [].forEach.call(sv.querySelectorAll('.on'),function(x){x.classList.remove('on')}); }
+ function focus(sv,id){
+  clear(sv); sv.classList.add('hl');
+  var keep={}; keep[id]=1;
+  [].forEach.call(sv.querySelectorAll('.fe,.elab'),function(e){
+   var f=e.getAttribute('data-f'),t=e.getAttribute('data-t');
+   if(f===id||t===id){ e.classList.add('on'); keep[f]=1; keep[t]=1; }
+  });
+  [].forEach.call(sv.querySelectorAll('.fnode'),function(g){ if(keep[g.getAttribute('data-n')]) g.classList.add('on'); });
+ }
+ document.addEventListener('mouseover',function(ev){
+  var g=ev.target.closest&&ev.target.closest('svg.dense .fnode'); if(!g) return;
+  focus(g.ownerSVGElement||g.closest('svg'), g.getAttribute('data-n'));
+ });
+ document.addEventListener('mouseout',function(ev){
+  var g=ev.target.closest&&ev.target.closest('svg.dense .fnode'); if(!g) return;
+  var to=ev.relatedTarget; if(to&&g.contains(to)) return;
+  clear(g.ownerSVGElement||g.closest('svg'));
+ });
+})();
+</script>
+"""
+
 
 def _nav_html(current, latest):
     links = []
@@ -179,6 +225,8 @@ def polish_file(path, latest):
         return False
     html = _put(html, "css", CSS, "head")
     html = _put(html, "nav", _nav_html(name, latest), "body_start")
+    if 'class="bflow dense' in html:
+        html = _put(html, "flow", FLOW_JS, "body_end")
     if name == "stocks.html":
         if 'class="uip-st"' not in html:
             html = html.replace('<div class="tw"><table>', '<div class="tw"><table class="uip-st">', 1)

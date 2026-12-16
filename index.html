@@ -187,6 +187,18 @@ table.mx{display:block;overflow-x:auto;max-width:100%}
  .sttab td:nth-child(2),table.uip-st td:nth-child(2),.sttab td:nth-child(5),table.uip-st td:nth-child(5),.sttab td:nth-child(6),table.uip-st td:nth-child(6){grid-column:1/-1}
  .sttab td:nth-child(6),table.uip-st td:nth-child(6){font-size:12px;color:#64748b}
 }
+/* dense flow diagrams (overall map, sector maps): faint lines, focus on hover */
+svg.dense .fe{opacity:.16;stroke-width:1.3;transition:opacity .12s}
+svg.dense .fe.fnew{opacity:.62;stroke-width:2}
+svg.dense .elab{display:none}
+svg.dense.hl .fe{opacity:.04}
+svg.dense.hl .fe.on{opacity:1;stroke-width:2.6}
+svg.dense.hl .elab.on{display:inline}
+svg.dense .fnode{transition:opacity .12s}
+svg.dense.hl .fnode{opacity:.28}
+svg.dense.hl .fnode.on{opacity:1}
+.uip-dnote{font-size:12px;color:#64748b;margin:6px 2px 0}
+.uip-dnote b{font-weight:600;color:#334155}
 /* stocks.html: first cards only + folded event lists */
 body:not(.uip-all) #cards .sc.uip-lim{display:none!important}
 .uip-more{display:block;margin:16px auto 0;border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:999px;padding:9px 22px;font-size:13px;font-weight:600;cursor:pointer}
@@ -214,7 +226,7 @@ body.uip-one section[id^="sec-"]:not(.uip-show){display:none}
    <p class="lead">最新のニュースまでを反映した「いまの業界地図」です。毎日上書きで更新され、常に最新版だけを表示します（その日だけの因果図は各日次の冒頭に掲載）。</p>
    <div class="subh">① 業界どうしのつながり（全体連動マップ）</div>
    <p class="lead">色＝影響の符号、矢印＝波及の向き。<b>各ノードをタップすると詳細を表示</b>します。</p>
-   <div class="diagram"><svg viewBox="0 0 1290 980" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;min-width:980px" font-family="-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif">
+   <div class="diagram"><svg class="bflow dense" viewBox="0 0 1290 980" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;min-width:980px" font-family="-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif">
 <defs>
 <marker id="ah_pos" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#16a34a"/></marker>
 <marker id="ah_neg" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#dc2626"/></marker>
@@ -225,143 +237,120 @@ body.uip-one section[id^="sec-"]:not(.uip-show){display:none}
 <text x="477.0" y="24" font-size="12.5" fill="#94a3b8" text-anchor="middle" font-weight="700" letter-spacing="1">第一次の波及（業界）</text>
 <text x="828.0" y="24" font-size="12.5" fill="#94a3b8" text-anchor="middle" font-weight="700" letter-spacing="1">伝播メカニズム</text>
 <text x="1159.5" y="24" font-size="12.5" fill="#94a3b8" text-anchor="middle" font-weight="700" letter-spacing="1">市場・帰結</text>
-<path d="M 239 232.0 C 459.05 232.0 507.95 332.0 728 332.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 232.0 C 294.35 232.0 306.65 452.0 362 452.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 232.0 C 294.35 232.0 306.65 528.0 362 528.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 72.0 C 294.35 72.0 306.65 72.0 362 72.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 72.0 C 459.05 72.0 507.95 92.0 728 92.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 72.0 C 294.35 72.0 306.65 148.0 362 148.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 152.0 C 294.35 152.0 306.65 376.0 362 376.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 152.0 C 459.05 152.0 507.95 212.0 728 212.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 312.0 C 459.05 312.0 507.95 332.0 728 332.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 312.0 C 604.85 312.0 686.15 232.0 1052 232.0" fill="none" stroke="#0891b2" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#ah_ease)" opacity="0.9"/>
-<path d="M 239 312.0 C 294.35 312.0 306.65 680.0 362 680.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 392.0 C 294.35 392.0 306.65 680.0 362 680.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 392.0 C 459.05 392.0 507.95 452.0 728 452.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 472.0 C 604.85 472.0 686.15 232.0 1052 232.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 472.0 C 459.05 472.0 507.95 332.0 728 332.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 552.0 C 459.05 552.0 507.95 332.0 728 332.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 552.0 C 459.05 552.0 507.95 452.0 728 452.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 592 72.0 C 653.2 72.0 666.8 92.0 728 92.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 592 300.0 C 653.2 300.0 666.8 212.0 728 212.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 592 376.0 C 653.2 376.0 666.8 212.0 728 212.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 592 452.0 C 799.0 452.0 845.0 92.0 1052 92.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 592 224.0 C 653.2 224.0 666.8 452.0 728 452.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 592 528.0 C 799.0 528.0 845.0 512.0 1052 512.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 592 756.0 C 653.2 756.0 666.8 572.0 728 572.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 592 832.0 C 653.2 832.0 666.8 572.0 728 572.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 592 908.0 C 653.2 908.0 666.8 452.0 728 452.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 928 92.0 C 983.8 92.0 996.2 512.0 1052 512.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 928 212.0 C 983.8 212.0 996.2 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 928 212.0 C 983.8 212.0 996.2 232.0 1052 232.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 928 332.0 C 983.8 332.0 996.2 232.0 1052 232.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 928 452.0 C 983.8 452.0 996.2 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 928 572.0 C 983.8 572.0 996.2 512.0 1052 512.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 152.0 C 294.35 152.0 306.65 300.0 362 300.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 592 604.0 C 653.2 604.0 666.8 452.0 728 452.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 312.0 C 604.85 312.0 686.15 372.0 1052 372.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 552.0 C 604.85 552.0 686.15 372.0 1052 372.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 592 300.0 C 799.0 300.0 845.0 232.0 1052 232.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 592 604.0 C 653.2 604.0 666.8 572.0 728 572.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 592 452.0 C 653.2 452.0 666.8 452.0 728 452.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 312.0 C 604.85 312.0 686.15 92.0 1052 92.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 592 148.0 C 653.2 148.0 666.8 92.0 728 92.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 152.0 C 459.05 152.0 507.95 332.0 728 332.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 152.0 C 604.85 152.0 686.15 92.0 1052 92.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 392.0 C 294.35 392.0 306.65 300.0 362 300.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 592 680.0 C 653.2 680.0 666.8 452.0 728 452.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 552.0 C 294.35 552.0 306.65 756.0 362 756.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 632.0 C 294.35 632.0 306.65 148.0 362 148.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 632.0 C 459.05 632.0 507.95 332.0 728 332.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 152.0 C 459.05 152.0 507.95 452.0 728 452.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 392.0 C 294.35 392.0 306.65 604.0 362 604.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 472.0 C 294.35 472.0 306.65 224.0 362 224.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 472.0 C 294.35 472.0 306.65 680.0 362 680.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 72.0 C 604.85 72.0 686.15 372.0 1052 372.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 712.0 C 604.85 712.0 686.15 232.0 1052 232.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 712.0 C 294.35 712.0 306.65 224.0 362 224.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 72.0 C 604.85 72.0 686.15 512.0 1052 512.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 72.0 C 294.35 72.0 306.65 224.0 362 224.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 592 452.0 C 799.0 452.0 845.0 512.0 1052 512.0" fill="none" stroke="#0891b2" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#ah_ease)" opacity="0.9"/>
-<path d="M 239 232.0 C 604.85 232.0 686.15 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 392.0 C 604.85 392.0 686.15 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 592 72.0 C 653.2 72.0 666.8 452.0 728 452.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 712.0 C 294.35 712.0 306.65 680.0 362 680.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 152.0 C 604.85 152.0 686.15 232.0 1052 232.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 552.0 C 604.85 552.0 686.15 512.0 1052 512.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 552.0 C 294.35 552.0 306.65 224.0 362 224.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 592 604.0 C 799.0 604.0 845.0 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 592 832.0 C 799.0 832.0 845.0 512.0 1052 512.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 152.0 C 294.35 152.0 306.65 528.0 362 528.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 72.0 C 294.35 72.0 306.65 756.0 362 756.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 552.0 C 604.85 552.0 686.15 92.0 1052 92.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 592 908.0 C 799.0 908.0 845.0 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 312.0 C 294.35 312.0 306.65 452.0 362 452.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 712.0 C 294.35 712.0 306.65 528.0 362 528.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 592 680.0 C 799.0 680.0 845.0 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 72.0 C 294.35 72.0 306.65 148.0 362 148.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 152.0 C 294.35 152.0 306.65 452.0 362 452.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 632.0 C 294.35 632.0 306.65 680.0 362 680.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 592 72.0 C 799.0 72.0 845.0 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 712.0 C 604.85 712.0 686.15 372.0 1052 372.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 72.0 C 294.35 72.0 306.65 72.0 362 72.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 392.0 C 294.35 392.0 306.65 756.0 362 756.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 312.0 C 294.35 312.0 306.65 680.0 362 680.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 552.0 C 604.85 552.0 686.15 512.0 1052 512.0" fill="none" stroke="#0891b2" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#ah_ease)" opacity="0.9"/>
-<path d="M 239 72.0 C 294.35 72.0 306.65 680.0 362 680.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 592 680.0 C 653.2 680.0 666.8 572.0 728 572.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 592 224.0 C 799.0 224.0 845.0 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 152.0 C 294.35 152.0 306.65 452.0 362 452.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 592 148.0 C 799.0 148.0 845.0 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 712.0 C 604.85 712.0 686.15 92.0 1052 92.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 232.0 C 604.85 232.0 686.15 372.0 1052 372.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 392.0 C 294.35 392.0 306.65 376.0 362 376.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 712.0 C 294.35 712.0 306.65 148.0 362 148.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 312.0 C 294.35 312.0 306.65 452.0 362 452.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 152.0 C 294.35 152.0 306.65 72.0 362 72.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 392.0 C 294.35 392.0 306.65 452.0 362 452.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 152.0 C 294.35 152.0 306.65 148.0 362 148.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 592 452.0 C 799.0 452.0 845.0 232.0 1052 232.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 392.0 C 294.35 392.0 306.65 148.0 362 148.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 152.0 C 294.35 152.0 306.65 604.0 362 604.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 592 148.0 C 653.2 148.0 666.8 452.0 728 452.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 632.0 C 294.35 632.0 306.65 224.0 362 224.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 592 528.0 C 799.0 528.0 845.0 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 392.0 C 294.35 392.0 306.65 604.0 362 604.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 312.0 C 604.85 312.0 686.15 512.0 1052 512.0" fill="none" stroke="#0891b2" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#ah_ease)" opacity="0.9"/>
-<path d="M 592 832.0 C 653.2 832.0 666.8 572.0 728 572.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 392.0 C 294.35 392.0 306.65 756.0 362 756.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 552.0 C 604.85 552.0 686.15 512.0 1052 512.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 712.0 C 294.35 712.0 306.65 680.0 362 680.0" fill="none" stroke="#0891b2" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#ah_ease)" opacity="0.9"/>
-<path d="M 592 452.0 C 799.0 452.0 845.0 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 152.0 C 294.35 152.0 306.65 72.0 362 72.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 232.0 C 604.85 232.0 686.15 512.0 1052 512.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 552.0 C 294.35 552.0 306.65 528.0 362 528.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 592 756.0 C 799.0 756.0 845.0 512.0 1052 512.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 712.0 C 294.35 712.0 306.65 680.0 362 680.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 392.0 C 294.35 392.0 306.65 224.0 362 224.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 592 604.0 C 799.0 604.0 845.0 512.0 1052 512.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 632.0 C 294.35 632.0 306.65 72.0 362 72.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 632.0 C 294.35 632.0 306.65 376.0 362 376.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 712.0 C 604.85 712.0 686.15 232.0 1052 232.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 312.0 C 459.05 312.0 507.95 572.0 728 572.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 232.0 C 294.35 232.0 306.65 756.0 362 756.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 712.0 C 459.05 712.0 507.95 452.0 728 452.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 232.0 C 604.85 232.0 686.15 232.0 1052 232.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 712.0 C 294.35 712.0 306.65 756.0 362 756.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 712.0 C 294.35 712.0 306.65 376.0 362 376.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 712.0 C 294.35 712.0 306.65 148.0 362 148.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 152.0 C 294.35 152.0 306.65 300.0 362 300.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 552.0 C 294.35 552.0 306.65 832.0 362 832.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 712.0 C 604.85 712.0 686.15 92.0 1052 92.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 592 452.0 C 799.0 452.0 845.0 512.0 1052 512.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 152.0 C 604.85 152.0 686.15 232.0 1052 232.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 312.0 C 294.35 312.0 306.65 452.0 362 452.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<path d="M 239 392.0 C 294.35 392.0 306.65 452.0 362 452.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 239 712.0 C 294.35 712.0 306.65 148.0 362 148.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
-<path d="M 239 712.0 C 294.35 712.0 306.65 300.0 362 300.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
-<path d="M 592 300.0 C 653.2 300.0 666.8 452.0 728 452.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(0)"><rect x="24" y="40" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<path class="fe" data-f="G3" data-t="M3" d="M 239 232.0 C 459.05 232.0 507.95 332.0 728 332.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G3" data-t="I6" d="M 239 232.0 C 294.35 232.0 306.65 452.0 362 452.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G3" data-t="I7" d="M 239 232.0 C 294.35 232.0 306.65 528.0 362 528.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G1" data-t="M1" d="M 239 72.0 C 459.05 72.0 507.95 92.0 728 92.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G2" data-t="I5" d="M 239 152.0 C 294.35 152.0 306.65 376.0 362 376.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="G2" data-t="M2" d="M 239 152.0 C 459.05 152.0 507.95 212.0 728 212.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G4" data-t="M3" d="M 239 312.0 C 459.05 312.0 507.95 332.0 728 332.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="G4" data-t="R2" d="M 239 312.0 C 604.85 312.0 686.15 232.0 1052 232.0" fill="none" stroke="#0891b2" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#ah_ease)" opacity="0.9"/>
+<path class="fe" data-f="G5" data-t="I9" d="M 239 392.0 C 294.35 392.0 306.65 680.0 362 680.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="G5" data-t="M4" d="M 239 392.0 C 459.05 392.0 507.95 452.0 728 452.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="G6" data-t="R2" d="M 239 472.0 C 604.85 472.0 686.15 232.0 1052 232.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G6" data-t="M3" d="M 239 472.0 C 459.05 472.0 507.95 332.0 728 332.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G7" data-t="M3" d="M 239 552.0 C 459.05 552.0 507.95 332.0 728 332.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="G7" data-t="M4" d="M 239 552.0 C 459.05 552.0 507.95 452.0 728 452.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="I1" data-t="M1" d="M 592 72.0 C 653.2 72.0 666.8 92.0 728 92.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="I4" data-t="M2" d="M 592 300.0 C 653.2 300.0 666.8 212.0 728 212.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="I5" data-t="M2" d="M 592 376.0 C 653.2 376.0 666.8 212.0 728 212.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="I3" data-t="M4" d="M 592 224.0 C 653.2 224.0 666.8 452.0 728 452.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="I7" data-t="R4" d="M 592 528.0 C 799.0 528.0 845.0 512.0 1052 512.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="I10" data-t="M5" d="M 592 756.0 C 653.2 756.0 666.8 572.0 728 572.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="I12" data-t="M4" d="M 592 908.0 C 653.2 908.0 666.8 452.0 728 452.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="M1" data-t="R4" d="M 928 92.0 C 983.8 92.0 996.2 512.0 1052 512.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="M2" data-t="R1" d="M 928 212.0 C 983.8 212.0 996.2 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="M2" data-t="R2" d="M 928 212.0 C 983.8 212.0 996.2 232.0 1052 232.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="M3" data-t="R2" d="M 928 332.0 C 983.8 332.0 996.2 232.0 1052 232.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="M4" data-t="R1" d="M 928 452.0 C 983.8 452.0 996.2 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="M5" data-t="R4" d="M 928 572.0 C 983.8 572.0 996.2 512.0 1052 512.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="I8" data-t="M4" d="M 592 604.0 C 653.2 604.0 666.8 452.0 728 452.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="G4" data-t="R3" d="M 239 312.0 C 604.85 312.0 686.15 372.0 1052 372.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G7" data-t="R3" d="M 239 552.0 C 604.85 552.0 686.15 372.0 1052 372.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="I4" data-t="R2" d="M 592 300.0 C 799.0 300.0 845.0 232.0 1052 232.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="I8" data-t="M5" d="M 592 604.0 C 653.2 604.0 666.8 572.0 728 572.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="I6" data-t="M4" d="M 592 452.0 C 653.2 452.0 666.8 452.0 728 452.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G4" data-t="R1" d="M 239 312.0 C 604.85 312.0 686.15 92.0 1052 92.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="I2" data-t="M1" d="M 592 148.0 C 653.2 148.0 666.8 92.0 728 92.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G2" data-t="M3" d="M 239 152.0 C 459.05 152.0 507.95 332.0 728 332.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G2" data-t="R1" d="M 239 152.0 C 604.85 152.0 686.15 92.0 1052 92.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="G5" data-t="I4" d="M 239 392.0 C 294.35 392.0 306.65 300.0 362 300.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="I9" data-t="M4" d="M 592 680.0 C 653.2 680.0 666.8 452.0 728 452.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="G7" data-t="I10" d="M 239 552.0 C 294.35 552.0 306.65 756.0 362 756.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G8" data-t="I2" d="M 239 632.0 C 294.35 632.0 306.65 148.0 362 148.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="G8" data-t="M3" d="M 239 632.0 C 459.05 632.0 507.95 332.0 728 332.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G2" data-t="M4" d="M 239 152.0 C 459.05 152.0 507.95 452.0 728 452.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G6" data-t="I3" d="M 239 472.0 C 294.35 472.0 306.65 224.0 362 224.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G6" data-t="I9" d="M 239 472.0 C 294.35 472.0 306.65 680.0 362 680.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G1" data-t="R3" d="M 239 72.0 C 604.85 72.0 686.15 372.0 1052 372.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G9" data-t="I3" d="M 239 712.0 C 294.35 712.0 306.65 224.0 362 224.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="G1" data-t="R4" d="M 239 72.0 C 604.85 72.0 686.15 512.0 1052 512.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G1" data-t="I3" d="M 239 72.0 C 294.35 72.0 306.65 224.0 362 224.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G3" data-t="R1" d="M 239 232.0 C 604.85 232.0 686.15 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G5" data-t="R1" d="M 239 392.0 C 604.85 392.0 686.15 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="I1" data-t="M4" d="M 592 72.0 C 653.2 72.0 666.8 452.0 728 452.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="G7" data-t="I3" d="M 239 552.0 C 294.35 552.0 306.65 224.0 362 224.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="I8" data-t="R1" d="M 592 604.0 C 799.0 604.0 845.0 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="I11" data-t="R4" d="M 592 832.0 C 799.0 832.0 845.0 512.0 1052 512.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="G2" data-t="I7" d="M 239 152.0 C 294.35 152.0 306.65 528.0 362 528.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G1" data-t="I10" d="M 239 72.0 C 294.35 72.0 306.65 756.0 362 756.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G7" data-t="R1" d="M 239 552.0 C 604.85 552.0 686.15 92.0 1052 92.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="I12" data-t="R1" d="M 592 908.0 C 799.0 908.0 845.0 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G9" data-t="I7" d="M 239 712.0 C 294.35 712.0 306.65 528.0 362 528.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="I9" data-t="R1" d="M 592 680.0 C 799.0 680.0 845.0 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G1" data-t="I2" d="M 239 72.0 C 294.35 72.0 306.65 148.0 362 148.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G8" data-t="I9" d="M 239 632.0 C 294.35 632.0 306.65 680.0 362 680.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="I1" data-t="R1" d="M 592 72.0 C 799.0 72.0 845.0 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G9" data-t="R3" d="M 239 712.0 C 604.85 712.0 686.15 372.0 1052 372.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="G1" data-t="I1" d="M 239 72.0 C 294.35 72.0 306.65 72.0 362 72.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G4" data-t="I9" d="M 239 312.0 C 294.35 312.0 306.65 680.0 362 680.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G1" data-t="I9" d="M 239 72.0 C 294.35 72.0 306.65 680.0 362 680.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="I9" data-t="M5" d="M 592 680.0 C 653.2 680.0 666.8 572.0 728 572.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="I3" data-t="R1" d="M 592 224.0 C 799.0 224.0 845.0 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G2" data-t="I6" d="M 239 152.0 C 294.35 152.0 306.65 452.0 362 452.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="I2" data-t="R1" d="M 592 148.0 C 799.0 148.0 845.0 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G3" data-t="R3" d="M 239 232.0 C 604.85 232.0 686.15 372.0 1052 372.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G5" data-t="I5" d="M 239 392.0 C 294.35 392.0 306.65 376.0 362 376.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G2" data-t="I2" d="M 239 152.0 C 294.35 152.0 306.65 148.0 362 148.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="I6" data-t="R2" d="M 592 452.0 C 799.0 452.0 845.0 232.0 1052 232.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G5" data-t="I2" d="M 239 392.0 C 294.35 392.0 306.65 148.0 362 148.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G2" data-t="I8" d="M 239 152.0 C 294.35 152.0 306.65 604.0 362 604.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="I2" data-t="M4" d="M 592 148.0 C 653.2 148.0 666.8 452.0 728 452.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G8" data-t="I3" d="M 239 632.0 C 294.35 632.0 306.65 224.0 362 224.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="I7" data-t="R1" d="M 592 528.0 C 799.0 528.0 845.0 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G5" data-t="I8" d="M 239 392.0 C 294.35 392.0 306.65 604.0 362 604.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G4" data-t="R4" d="M 239 312.0 C 604.85 312.0 686.15 512.0 1052 512.0" fill="none" stroke="#0891b2" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#ah_ease)" opacity="0.9"/>
+<path class="fe" data-f="I11" data-t="M5" d="M 592 832.0 C 653.2 832.0 666.8 572.0 728 572.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="G5" data-t="I10" d="M 239 392.0 C 294.35 392.0 306.65 756.0 362 756.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G7" data-t="R4" d="M 239 552.0 C 604.85 552.0 686.15 512.0 1052 512.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="I6" data-t="R1" d="M 592 452.0 C 799.0 452.0 845.0 92.0 1052 92.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G2" data-t="I1" d="M 239 152.0 C 294.35 152.0 306.65 72.0 362 72.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G3" data-t="R4" d="M 239 232.0 C 604.85 232.0 686.15 512.0 1052 512.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G7" data-t="I7" d="M 239 552.0 C 294.35 552.0 306.65 528.0 362 528.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="I10" data-t="R4" d="M 592 756.0 C 799.0 756.0 845.0 512.0 1052 512.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G9" data-t="I9" d="M 239 712.0 C 294.35 712.0 306.65 680.0 362 680.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G5" data-t="I3" d="M 239 392.0 C 294.35 392.0 306.65 224.0 362 224.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="I8" data-t="R4" d="M 592 604.0 C 799.0 604.0 845.0 512.0 1052 512.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G8" data-t="I1" d="M 239 632.0 C 294.35 632.0 306.65 72.0 362 72.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G8" data-t="I5" d="M 239 632.0 C 294.35 632.0 306.65 376.0 362 376.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G9" data-t="R2" d="M 239 712.0 C 604.85 712.0 686.15 232.0 1052 232.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe" data-f="G4" data-t="M5" d="M 239 312.0 C 459.05 312.0 507.95 572.0 728 572.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G3" data-t="I10" d="M 239 232.0 C 294.35 232.0 306.65 756.0 362 756.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe" data-f="G9" data-t="M4" d="M 239 712.0 C 459.05 712.0 507.95 452.0 728 452.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe" data-f="G3" data-t="R2" d="M 239 232.0 C 604.85 232.0 686.15 232.0 1052 232.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe fnew" data-f="G9" data-t="I10" d="M 239 712.0 C 294.35 712.0 306.65 756.0 362 756.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe fnew" data-f="G9" data-t="I5" d="M 239 712.0 C 294.35 712.0 306.65 376.0 362 376.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe fnew" data-f="G2" data-t="I4" d="M 239 152.0 C 294.35 152.0 306.65 300.0 362 300.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe fnew" data-f="G7" data-t="I11" d="M 239 552.0 C 294.35 552.0 306.65 832.0 362 832.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe fnew" data-f="G9" data-t="R1" d="M 239 712.0 C 604.85 712.0 686.15 92.0 1052 92.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe fnew" data-f="I6" data-t="R4" d="M 592 452.0 C 799.0 452.0 845.0 512.0 1052 512.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe fnew" data-f="G2" data-t="R2" d="M 239 152.0 C 604.85 152.0 686.15 232.0 1052 232.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe fnew" data-f="G4" data-t="I6" d="M 239 312.0 C 294.35 312.0 306.65 452.0 362 452.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<path class="fe fnew" data-f="G5" data-t="I6" d="M 239 392.0 C 294.35 392.0 306.65 452.0 362 452.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe fnew" data-f="G9" data-t="I2" d="M 239 712.0 C 294.35 712.0 306.65 148.0 362 148.0" fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#ah_mix)" opacity="0.9"/>
+<path class="fe fnew" data-f="G9" data-t="I4" d="M 239 712.0 C 294.35 712.0 306.65 300.0 362 300.0" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#ah_neg)" opacity="0.9"/>
+<path class="fe fnew" data-f="I4" data-t="M4" d="M 592 300.0 C 653.2 300.0 666.8 452.0 728 452.0" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#ah_pos)" opacity="0.9"/>
+<g class="fnode" data-n="G1" style="cursor:pointer" onclick="bnShowPop(0)"><rect x="24" y="40" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="24" y="40" width="6" height="64" rx="3" fill="#d97706"/>
 <rect x="193" y="48" width="38" height="16" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
 <text x="212" y="60" font-size="10.5" fill="#d97706" text-anchor="middle" font-weight="700">混在</text>
@@ -369,7 +358,7 @@ body.uip-one section[id^="sec-"]:not(.uip-show){display:none}
 <text x="40" y="78" font-size="13.5" fill="#0f172a" font-weight="700">ギー供給</text>
 <text x="40" y="95" font-size="10.5" fill="#64748b">イスラエルのアイゼンコット新首相…</text>
 <rect x="24" y="40" width="215" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(1)"><rect x="24" y="120" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="G2" style="cursor:pointer" onclick="bnShowPop(1)"><rect x="24" y="120" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="24" y="120" width="6" height="64" rx="3" fill="#dc2626"/>
 <rect x="193" y="128" width="38" height="16" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
 <text x="212" y="140" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="700">ネガ</text>
@@ -377,7 +366,7 @@ body.uip-one section[id^="sec-"]:not(.uip-show){display:none}
 <text x="40" y="158" font-size="13.5" fill="#0f172a" font-weight="700">の債務</text>
 <text x="40" y="175" font-size="10.5" fill="#64748b">マイクロン株は最高値から4割安で…</text>
 <rect x="24" y="120" width="215" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(2)"><rect x="24" y="200" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="G3" style="cursor:pointer" onclick="bnShowPop(2)"><rect x="24" y="200" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="24" y="200" width="6" height="64" rx="3" fill="#dc2626"/>
 <rect x="193" y="208" width="38" height="16" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
 <text x="212" y="220" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="700">ネガ</text>
@@ -385,14 +374,14 @@ body.uip-one section[id^="sec-"]:not(.uip-show){display:none}
 <text x="40" y="238" font-size="13.5" fill="#0f172a" font-weight="700">の物価</text>
 <text x="40" y="255" font-size="10.5" fill="#64748b">ECBが17日に0.25%利上げ…</text>
 <rect x="24" y="200" width="215" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(3)"><rect x="24" y="280" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="G4" style="cursor:pointer" onclick="bnShowPop(3)"><rect x="24" y="280" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="24" y="280" width="6" height="64" rx="3" fill="#dc2626"/>
 <rect x="193" y="288" width="38" height="16" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
 <text x="212" y="300" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="700">ネガ</text>
 <text x="40" y="307" font-size="13.5" fill="#0f172a" font-weight="700">日米の利上げ判断と円</text>
 <text x="40" y="327" font-size="11" fill="#64748b">円は4カ月ぶりに162円台、ドル…</text>
 <rect x="24" y="280" width="215" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(4)"><rect x="24" y="360" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="G5" style="cursor:pointer" onclick="bnShowPop(4)"><rect x="24" y="360" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="24" y="360" width="6" height="64" rx="3" fill="#dc2626"/>
 <rect x="193" y="368" width="38" height="16" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
 <text x="212" y="380" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="700">ネガ</text>
@@ -400,105 +389,105 @@ body.uip-one section[id^="sec-"]:not(.uip-show){display:none}
 <text x="40" y="398" font-size="13.5" fill="#0f172a" font-weight="700">制強化</text>
 <text x="40" y="415" font-size="10.5" fill="#64748b">トレンドマイクロがIISの脆弱性…</text>
 <rect x="24" y="360" width="215" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(5)"><rect x="24" y="440" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="G6" style="cursor:pointer" onclick="bnShowPop(5)"><rect x="24" y="440" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="24" y="440" width="6" height="64" rx="3" fill="#dc2626"/>
 <rect x="193" y="448" width="38" height="16" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
 <text x="212" y="460" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="700">ネガ</text>
 <text x="40" y="467" font-size="13.5" fill="#0f172a" font-weight="700">欧州の自衛と規制強化</text>
 <text x="40" y="487" font-size="11" fill="#64748b">高市首相がフォンデアライエン氏に…</text>
 <rect x="24" y="440" width="215" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(6)"><rect x="24" y="520" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="G7" style="cursor:pointer" onclick="bnShowPop(6)"><rect x="24" y="520" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="24" y="520" width="6" height="64" rx="3" fill="#d97706"/>
 <rect x="193" y="528" width="38" height="16" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
 <text x="212" y="540" font-size="10.5" fill="#d97706" text-anchor="middle" font-weight="700">混在</text>
 <text x="40" y="547" font-size="13.5" fill="#0f172a" font-weight="700">日本の積極財政と政局</text>
 <text x="40" y="567" font-size="11" fill="#64748b">消費税減税法が参院本会議で逆転可…</text>
 <rect x="24" y="520" width="215" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(7)"><rect x="362" y="40" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="I1" style="cursor:pointer" onclick="bnShowPop(7)"><rect x="362" y="40" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="362" y="40" width="6" height="64" rx="3" fill="#d97706"/>
 <rect x="546" y="48" width="38" height="16" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
 <text x="565" y="60" font-size="10.5" fill="#d97706" text-anchor="middle" font-weight="700">混在</text>
 <text x="378" y="67" font-size="13.5" fill="#0f172a" font-weight="700">エネルギー・電力</text>
 <text x="378" y="87" font-size="11" fill="#64748b">東電HDと住友商事が水力の再エネをG…</text>
 <rect x="362" y="40" width="230" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(8)"><rect x="362" y="116" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="I2" style="cursor:pointer" onclick="bnShowPop(8)"><rect x="362" y="116" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="362" y="116" width="6" height="64" rx="3" fill="#d97706"/>
 <rect x="546" y="124" width="38" height="16" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
 <text x="565" y="136" font-size="10.5" fill="#d97706" text-anchor="middle" font-weight="700">混在</text>
 <text x="378" y="143" font-size="13.5" fill="#0f172a" font-weight="700">素材・化学・商社</text>
 <text x="378" y="163" font-size="11" fill="#64748b">JTとアルトリアが英インペリアルに5…</text>
 <rect x="362" y="116" width="230" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(9)"><rect x="362" y="192" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="I3" style="cursor:pointer" onclick="bnShowPop(9)"><rect x="362" y="192" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="362" y="192" width="6" height="64" rx="3" fill="#16a34a"/>
 <rect x="546" y="200" width="38" height="16" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1"/>
 <text x="565" y="212" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="700">ポジ</text>
 <text x="378" y="219" font-size="13.5" fill="#0f172a" font-weight="700">防衛・宇宙・重工</text>
 <text x="378" y="239" font-size="11" fill="#64748b">自民・維新が27〜31年度の防衛費6…</text>
 <rect x="362" y="192" width="230" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(10)"><rect x="362" y="268" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="I4" style="cursor:pointer" onclick="bnShowPop(10)"><rect x="362" y="268" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="362" y="268" width="6" height="64" rx="3" fill="#16a34a"/>
 <rect x="546" y="276" width="38" height="16" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1"/>
 <text x="565" y="288" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="700">ポジ</text>
 <text x="378" y="295" font-size="13.5" fill="#0f172a" font-weight="700">半導体・電子部品</text>
 <text x="378" y="315" font-size="11" fill="#64748b">ルネサスがシャープ亀山第2工場を85…</text>
 <rect x="362" y="268" width="230" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(11)"><rect x="362" y="344" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="I5" style="cursor:pointer" onclick="bnShowPop(11)"><rect x="362" y="344" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="362" y="344" width="6" height="64" rx="3" fill="#d97706"/>
 <rect x="546" y="352" width="38" height="16" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
 <text x="565" y="364" font-size="10.5" fill="#d97706" text-anchor="middle" font-weight="700">混在</text>
 <text x="378" y="371" font-size="13.5" fill="#0f172a" font-weight="700">AI・IT・ロボ</text>
 <text x="378" y="391" font-size="11" fill="#64748b">SBGが密輸疑惑企業と近いスカイボル…</text>
 <rect x="362" y="344" width="230" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(12)"><rect x="362" y="420" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="I6" style="cursor:pointer" onclick="bnShowPop(12)"><rect x="362" y="420" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="362" y="420" width="6" height="64" rx="3" fill="#dc2626"/>
 <rect x="546" y="428" width="38" height="16" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
 <text x="565" y="440" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="700">ネガ</text>
 <text x="378" y="447" font-size="13.5" fill="#0f172a" font-weight="700">銀行・金融</text>
 <text x="378" y="467" font-size="11" fill="#64748b">銀行株が弱気相場入り、三菱UFJは7…</text>
 <rect x="362" y="420" width="230" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(13)"><rect x="362" y="496" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="I7" style="cursor:pointer" onclick="bnShowPop(13)"><rect x="362" y="496" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="362" y="496" width="6" height="64" rx="3" fill="#dc2626"/>
 <rect x="546" y="504" width="38" height="16" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
 <text x="565" y="516" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="700">ネガ</text>
 <text x="378" y="523" font-size="13.5" fill="#0f172a" font-weight="700">建設・不動産</text>
 <text x="378" y="543" font-size="11" fill="#64748b">都心高額マンションの中国人仲介が2年…</text>
 <rect x="362" y="496" width="230" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(14)"><rect x="362" y="572" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="I8" style="cursor:pointer" onclick="bnShowPop(14)"><rect x="362" y="572" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="362" y="572" width="6" height="64" rx="3" fill="#dc2626"/>
 <rect x="546" y="580" width="38" height="16" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
 <text x="565" y="592" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="700">ネガ</text>
 <text x="378" y="599" font-size="13.5" fill="#0f172a" font-weight="700">通信・サイバー</text>
 <text x="378" y="619" font-size="11" fill="#64748b">ANAの貨物システム停止、英原子力公…</text>
 <rect x="362" y="572" width="230" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(15)"><rect x="362" y="648" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="I9" style="cursor:pointer" onclick="bnShowPop(15)"><rect x="362" y="648" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="362" y="648" width="6" height="64" rx="3" fill="#dc2626"/>
 <rect x="546" y="656" width="38" height="16" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
 <text x="565" y="668" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="700">ネガ</text>
 <text x="378" y="675" font-size="13.5" fill="#0f172a" font-weight="700">自動車・運輸</text>
 <text x="378" y="695" font-size="11" fill="#64748b">中国の11月販売で日産65%減・ホン…</text>
 <rect x="362" y="648" width="230" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(16)"><rect x="362" y="724" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="I10" style="cursor:pointer" onclick="bnShowPop(16)"><rect x="362" y="724" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="362" y="724" width="6" height="64" rx="3" fill="#d97706"/>
 <rect x="546" y="732" width="38" height="16" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
 <text x="565" y="744" font-size="10.5" fill="#d97706" text-anchor="middle" font-weight="700">混在</text>
 <text x="378" y="751" font-size="13.5" fill="#0f172a" font-weight="700">小売・外食・食品</text>
 <text x="378" y="771" font-size="11" fill="#64748b">卵が1パック314円で最高値、ハクサ…</text>
 <rect x="362" y="724" width="230" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(17)"><rect x="362" y="800" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="I11" style="cursor:pointer" onclick="bnShowPop(17)"><rect x="362" y="800" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="362" y="800" width="6" height="64" rx="3" fill="#d97706"/>
 <rect x="546" y="808" width="38" height="16" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
 <text x="565" y="820" font-size="10.5" fill="#d97706" text-anchor="middle" font-weight="700">混在</text>
 <text x="378" y="827" font-size="13.5" fill="#0f172a" font-weight="700">人材・労働</text>
 <text x="378" y="847" font-size="11" fill="#64748b">就活は内定4年7月以降に前倒し、都内…</text>
 <rect x="362" y="800" width="230" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(18)"><rect x="362" y="876" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="I12" style="cursor:pointer" onclick="bnShowPop(18)"><rect x="362" y="876" width="230" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="362" y="876" width="6" height="64" rx="3" fill="#16a34a"/>
 <rect x="546" y="884" width="38" height="16" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1"/>
 <text x="565" y="896" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="700">ポジ</text>
 <text x="378" y="903" font-size="13.5" fill="#0f172a" font-weight="700">製薬・ヘルスケア</text>
 <text x="378" y="923" font-size="11" fill="#64748b">武田が米ケンブリッジで自律型AIラボ…</text>
 <rect x="362" y="876" width="230" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(19)"><rect x="728" y="60" width="200" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="M1" style="cursor:pointer" onclick="bnShowPop(19)"><rect x="728" y="60" width="200" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="728" y="60" width="6" height="64" rx="3" fill="#dc2626"/>
 <rect x="882" y="68" width="38" height="16" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
 <text x="901" y="80" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="700">ネガ</text>
@@ -506,7 +495,7 @@ body.uip-one section[id^="sec-"]:not(.uip-show){display:none}
 <text x="744" y="98" font-size="13.5" fill="#0f172a" font-weight="700">原価と物価に上振れ…</text>
 <text x="744" y="115" font-size="10.5" fill="#64748b">燃料→素材→外食・食品へ転嫁が…</text>
 <rect x="728" y="60" width="200" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(20)"><rect x="728" y="180" width="200" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="M2" style="cursor:pointer" onclick="bnShowPop(20)"><rect x="728" y="180" width="200" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="728" y="180" width="6" height="64" rx="3" fill="#d97706"/>
 <rect x="882" y="188" width="38" height="16" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
 <text x="901" y="200" font-size="10.5" fill="#d97706" text-anchor="middle" font-weight="700">混在</text>
@@ -514,7 +503,7 @@ body.uip-one section[id^="sec-"]:not(.uip-show){display:none}
 <text x="744" y="218" font-size="13.5" fill="#0f172a" font-weight="700">出し手の選別</text>
 <text x="744" y="235" font-size="10.5" fill="#64748b">エヌスケールの停止で、AI投資…</text>
 <rect x="728" y="180" width="200" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(21)"><rect x="728" y="300" width="200" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="M3" style="cursor:pointer" onclick="bnShowPop(21)"><rect x="728" y="300" width="200" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="728" y="300" width="6" height="64" rx="3" fill="#d97706"/>
 <rect x="882" y="308" width="38" height="16" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
 <text x="901" y="320" font-size="10.5" fill="#d97706" text-anchor="middle" font-weight="700">混在</text>
@@ -522,7 +511,7 @@ body.uip-one section[id^="sec-"]:not(.uip-show){display:none}
 <text x="744" y="338" font-size="13.5" fill="#0f172a" font-weight="700">の信認は回復途上</text>
 <text x="744" y="355" font-size="10.5" fill="#64748b">長期金利は2.5%と骨太ショッ…</text>
 <rect x="728" y="300" width="200" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(22)"><rect x="728" y="420" width="200" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="M4" style="cursor:pointer" onclick="bnShowPop(22)"><rect x="728" y="420" width="200" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="728" y="420" width="6" height="64" rx="3" fill="#d97706"/>
 <rect x="882" y="428" width="38" height="16" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
 <text x="901" y="440" font-size="10.5" fill="#d97706" text-anchor="middle" font-weight="700">混在</text>
@@ -530,7 +519,7 @@ body.uip-one section[id^="sec-"]:not(.uip-show){display:none}
 <text x="744" y="458" font-size="13.5" fill="#0f172a" font-weight="700">編・防衛強化</text>
 <text x="744" y="475" font-size="10.5" fill="#64748b">政投銀×テマセクの買収ファンド…</text>
 <rect x="728" y="420" width="200" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(23)"><rect x="728" y="540" width="200" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="M5" style="cursor:pointer" onclick="bnShowPop(23)"><rect x="728" y="540" width="200" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="728" y="540" width="6" height="64" rx="3" fill="#dc2626"/>
 <rect x="882" y="548" width="38" height="16" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
 <text x="901" y="560" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="700">ネガ</text>
@@ -538,14 +527,14 @@ body.uip-one section[id^="sec-"]:not(.uip-show){display:none}
 <text x="744" y="578" font-size="13.5" fill="#0f172a" font-weight="700">高→内需二極化</text>
 <text x="744" y="595" font-size="10.5" fill="#64748b">消費性向の低下（生活防衛）と後…</text>
 <rect x="728" y="540" width="200" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(24)"><rect x="1052" y="60" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="R1" style="cursor:pointer" onclick="bnShowPop(24)"><rect x="1052" y="60" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="1052" y="60" width="6" height="64" rx="3" fill="#dc2626"/>
 <rect x="1221" y="68" width="38" height="16" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
 <text x="1240" y="80" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="700">ネガ</text>
 <text x="1068" y="87" font-size="13.5" fill="#0f172a" font-weight="700">日本株:銀行株が重荷</text>
 <text x="1068" y="107" font-size="11" fill="#64748b">15日は日経平均485円安、16…</text>
 <rect x="1052" y="60" width="215" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(25)"><rect x="1052" y="200" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="R2" style="cursor:pointer" onclick="bnShowPop(25)"><rect x="1052" y="200" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="1052" y="200" width="6" height="64" rx="3" fill="#dc2626"/>
 <rect x="1221" y="208" width="38" height="16" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
 <text x="1240" y="220" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="700">ネガ</text>
@@ -553,14 +542,14 @@ body.uip-one section[id^="sec-"]:not(.uip-show){display:none}
 <text x="1068" y="238" font-size="13.5" fill="#0f172a" font-weight="700">繰り懸念で急落</text>
 <text x="1068" y="255" font-size="10.5" fill="#64748b">AIインフラの資金繰り懸念で日経…</text>
 <rect x="1052" y="200" width="215" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(26)"><rect x="1052" y="340" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="R3" style="cursor:pointer" onclick="bnShowPop(26)"><rect x="1052" y="340" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="1052" y="340" width="6" height="64" rx="3" fill="#dc2626"/>
 <rect x="1221" y="348" width="38" height="16" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
 <text x="1240" y="360" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="700">ネガ</text>
 <text x="1068" y="367" font-size="13.5" fill="#0f172a" font-weight="700">日米金利と円</text>
 <text x="1068" y="387" font-size="11" fill="#64748b">円は162円台、長期金利は2.5…</text>
 <rect x="1052" y="340" width="215" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(27)"><rect x="1052" y="480" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="R4" style="cursor:pointer" onclick="bnShowPop(27)"><rect x="1052" y="480" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="1052" y="480" width="6" height="64" rx="3" fill="#d97706"/>
 <rect x="1221" y="488" width="38" height="16" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
 <text x="1240" y="500" font-size="10.5" fill="#d97706" text-anchor="middle" font-weight="700">混在</text>
@@ -568,7 +557,7 @@ body.uip-one section[id^="sec-"]:not(.uip-show){display:none}
 <text x="1068" y="518" font-size="13.5" fill="#0f172a" font-weight="700">化</text>
 <text x="1068" y="535" font-size="10.5" fill="#64748b">1〜3月は値上げ3674品目、住…</text>
 <rect x="1052" y="480" width="215" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(28)"><rect x="24" y="600" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="G8" style="cursor:pointer" onclick="bnShowPop(28)"><rect x="24" y="600" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="24" y="600" width="6" height="64" rx="3" fill="#d97706"/>
 <rect x="193" y="608" width="38" height="16" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
 <text x="212" y="620" font-size="10.5" fill="#d97706" text-anchor="middle" font-weight="700">混在</text>
@@ -576,7 +565,7 @@ body.uip-one section[id^="sec-"]:not(.uip-show){display:none}
 <text x="40" y="638" font-size="13.5" fill="#0f172a" font-weight="700">移動</text>
 <text x="40" y="655" font-size="10.5" fill="#64748b">インドの7〜9月期GDPは7.9…</text>
 <rect x="24" y="600" width="215" height="64" rx="10" fill="transparent"/></g>
-<g class="fnode" style="cursor:pointer" onclick="bnShowPop(29)"><rect x="24" y="680" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
+<g class="fnode" data-n="G9" style="cursor:pointer" onclick="bnShowPop(29)"><rect x="24" y="680" width="215" height="64" rx="10" fill="white" stroke="#e2e8f0" stroke-width="1.5"/>
 <rect x="24" y="680" width="6" height="64" rx="3" fill="#d97706"/>
 <rect x="193" y="688" width="38" height="16" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
 <text x="212" y="700" font-size="10.5" fill="#d97706" text-anchor="middle" font-weight="700">混在</text>
@@ -584,142 +573,119 @@ body.uip-one section[id^="sec-"]:not(.uip-show){display:none}
 <text x="40" y="718" font-size="13.5" fill="#0f172a" font-weight="700">通商</text>
 <text x="40" y="735" font-size="10.5" fill="#64748b">G20はAI規制で米国と各国に溝…</text>
 <rect x="24" y="680" width="215" height="64" rx="10" fill="transparent"/></g>
-<rect x="280.1" y="226.0" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="238.0" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">国債費増</text>
-<rect x="272.9" y="260.8" width="55.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="272.8" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">金利ある世界</text>
-<rect x="280.1" y="253.4" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="265.4" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">市況悪化</text>
-<rect x="283.7" y="70.0" width="33.6" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="82.0" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">燃料高</text>
-<rect x="280.1" y="54.8" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="66.8" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">原材料高</text>
-<rect x="283.7" y="80.6" width="33.6" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="92.6" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">資源高</text>
-<rect x="280.1" y="163.4" width="40.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="175.4" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">AI規制</text>
-<rect x="280.1" y="158.4" width="40.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="170.4" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">AI投資</text>
-<rect x="276.5" y="294.8" width="48.0" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="306.8" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">財政・予算</text>
-<rect x="272.9" y="298.8" width="55.2" height="17" rx="8" fill="white" stroke="#0891b2" stroke-width="1" opacity="0.97"/><text x="300.5" y="310.8" font-size="10.5" fill="#0891b2" text-anchor="middle" font-weight="600">利上げ見送り</text>
-<rect x="287.3" y="343.5" width="26.4" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="355.5" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">通商</text>
-<rect x="276.5" y="430.3" width="48.0" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="442.3" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">中国車規制</text>
-<rect x="280.1" y="380.4" width="40.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="392.4" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">経済安保</text>
-<rect x="280.1" y="436.4" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="448.4" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">欧州不安</text>
-<rect x="272.9" y="432.4" width="55.2" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="444.4" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">ソブリン懸念</text>
-<rect x="280.1" y="519.2" width="40.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="531.2" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">積極財政</text>
-<rect x="272.9" y="518.0" width="55.2" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="530.0" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">安保・国産化</text>
-<rect x="639.6" y="72.8" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="660.0" y="84.8" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">コスト高</text>
-<rect x="636.0" y="267.7" width="48.0" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="279.7" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">半導体投資</text>
-<rect x="639.6" y="351.0" width="40.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="363.0" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">AI投資</text>
-<rect x="643.2" y="381.6" width="33.6" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="660.0" y="393.6" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">銀行株</text>
-<rect x="639.6" y="253.9" width="40.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="265.9" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">防衛国産</text>
-<rect x="621.6" y="505.8" width="76.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="660.0" y="517.8" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">住宅・インフラ軟化</text>
-<rect x="632.4" y="728.2" width="55.2" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="660.0" y="740.2" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">値上げ・選別</text>
-<rect x="639.6" y="775.6" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="660.0" y="787.6" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">人手不足</text>
-<rect x="628.8" y="842.2" width="62.4" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="660.0" y="854.2" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">創薬・経済安保</text>
-<rect x="969.6" y="130.8" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="990.0" y="142.8" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">家計圧迫</text>
-<rect x="969.6" y="193.2" width="40.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="990.0" y="205.2" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">構造買い</text>
-<rect x="969.6" y="194.8" width="40.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="990.0" y="206.8" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">AI相場</text>
-<rect x="969.6" y="316.0" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="990.0" y="328.0" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">財政懸念</text>
-<rect x="966.0" y="381.6" width="48.0" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="990.0" y="393.6" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">国産化買い</text>
-<rect x="969.6" y="561.6" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="990.0" y="573.6" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">消費停滞</text>
-<rect x="247.7" y="152.7" width="105.6" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="164.7" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">アジアAI投資で後工程需要</text>
-<rect x="639.6" y="580.7" width="40.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="660.0" y="592.7" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">防御投資</text>
-<rect x="276.5" y="300.4" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="312.4" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">利上げ観測</text>
-<rect x="280.1" y="524.8" width="40.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="536.8" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">日銀容認</text>
-<rect x="636.0" y="270.5" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="660.0" y="282.5" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">装置株売り</text>
-<rect x="636.0" y="597.5" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="660.0" y="609.5" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">信頼コスト</text>
-<rect x="632.4" y="432.0" width="55.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="444.0" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">M&amp;A・再編</text>
-<rect x="272.9" y="279.2" width="55.2" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="291.2" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">CPI上振れ</text>
-<rect x="636.0" y="120.2" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="660.0" y="132.2" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">素材値上げ</text>
-<rect x="280.1" y="175.2" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="187.2" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">信用収縮</text>
-<rect x="280.1" y="123.6" width="40.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="135.6" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">AI選別</text>
-<rect x="272.9" y="377.1" width="55.2" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="389.1" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">技術囲い込み</text>
-<rect x="621.6" y="628.1" width="76.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="660.0" y="640.1" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">SDV・欧州現地化</text>
-<rect x="269.3" y="578.6" width="62.4" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="590.6" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">減税・外食支援</text>
-<rect x="276.5" y="544.2" width="48.0" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="556.2" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">資源・食料</text>
-<rect x="276.5" y="588.0" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="600.0" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">新興国資金</text>
-<rect x="272.9" y="174.0" width="55.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="186.0" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">AIロボ実装</text>
-<rect x="265.7" y="419.7" width="69.6" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="431.7" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">国産クラウド選別</text>
-<rect x="280.1" y="417.3" width="40.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="429.3" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">防衛需要</text>
-<rect x="272.9" y="499.1" width="55.2" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="511.1" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">EV優遇除外</text>
-<rect x="269.3" y="94.0" width="62.4" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="106.0" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">補助金で円売り</text>
-<rect x="265.7" y="642.8" width="69.6" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="654.8" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">AI・防衛株逆風</text>
-<rect x="272.9" y="623.7" width="55.2" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="635.7" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">防衛予算審議</text>
-<rect x="276.5" y="131.6" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="143.6" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">電気代最高</text>
-<rect x="280.1" y="73.3" width="40.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="85.3" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">中東有事</text>
-<rect x="632.4" y="458.4" width="55.2" height="17" rx="8" fill="white" stroke="#0891b2" stroke-width="1" opacity="0.97"/><text x="660.0" y="470.4" font-size="10.5" fill="#0891b2" text-anchor="middle" font-weight="600">預金金利上昇</text>
-<rect x="254.9" y="192.4" width="91.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="204.4" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">金利低下で内需・不動産</text>
-<rect x="262.1" y="348.0" width="76.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="360.0" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">セキュリティー株高</text>
-<rect x="618.0" y="105.2" width="84.0" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="660.0" y="117.2" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">再エネ見直し・新技術</text>
-<rect x="272.9" y="705.5" width="55.2" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="717.5" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">米国現地生産</text>
-<rect x="265.7" y="143.2" width="69.6" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="155.2" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">AI過剰投資懸念</text>
-<rect x="262.1" y="544.4" width="76.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="556.4" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">補助縮小で燃料負担</text>
-<rect x="272.9" y="486.1" width="55.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="498.1" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">重点16項目</text>
-<rect x="625.2" y="530.3" width="69.6" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="542.3" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">セキュリティー株</text>
-<rect x="628.8" y="767.2" width="62.4" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="660.0" y="779.2" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">賃上げ要求6%</text>
-<rect x="272.9" y="202.6" width="55.2" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="214.6" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">DC立地規制</text>
-<rect x="283.7" y="147.8" width="33.6" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="159.8" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">肥料高</text>
-<rect x="276.5" y="485.6" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="497.6" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">防衛増税論</text>
-<rect x="639.6" y="773.8" width="40.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="785.8" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">新薬株高</text>
-<rect x="276.5" y="329.6" width="48.0" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="341.6" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">利上げ観測</text>
-<rect x="262.1" y="666.2" width="76.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="678.2" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">反DCで立地見直し</text>
-<rect x="632.4" y="595.7" width="55.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="607.7" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">ロボタクシー</text>
-<rect x="276.5" y="62.6" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="74.6" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">肥料原料高</text>
-<rect x="265.7" y="192.0" width="69.6" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="204.0" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">円建て外債の急増</text>
-<rect x="272.9" y="618.7" width="55.2" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="630.7" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">中国需要不足</text>
-<rect x="632.4" y="72.8" width="55.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="84.8" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">蓄電・重電株</text>
-<rect x="265.7" y="644.4" width="69.6" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="656.4" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">ドル安・金利低下</text>
-<rect x="258.5" y="70.0" width="84.0" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="82.0" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">原発・ガス火力の新設</text>
-<rect x="258.5" y="423.0" width="84.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="435.0" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">委託先経由の大量流出</text>
-<rect x="265.7" y="361.5" width="69.6" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="373.5" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">車ローン金利上昇</text>
-<rect x="265.7" y="526.4" width="69.6" height="17" rx="8" fill="white" stroke="#0891b2" stroke-width="1" opacity="0.97"/><text x="300.5" y="538.4" font-size="10.5" fill="#0891b2" text-anchor="middle" font-weight="600">食料品の消費減税</text>
-<rect x="280.1" y="155.1" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="167.1" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">燃料費増</text>
-<rect x="636.0" y="644.9" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="660.0" y="656.9" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">物流費転嫁</text>
-<rect x="636.0" y="203.5" width="48.0" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="215.5" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">防衛・原潜</text>
-<rect x="262.1" y="174.0" width="76.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="186.0" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">AI大型IPO販売</text>
-<rect x="628.8" y="138.2" width="62.4" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="150.2" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">上方修正・増配</text>
-<rect x="272.9" y="605.2" width="55.2" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="617.2" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">AI規制警戒</text>
-<rect x="276.5" y="249.6" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="261.6" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">海外利上げ</text>
-<rect x="269.3" y="369.8" width="62.4" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="381.8" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">買収審査の阻止</text>
-<rect x="265.7" y="631.0" width="69.6" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="643.0" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">関税の内側で稼ぐ</text>
-<rect x="269.3" y="311.6" width="62.4" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="323.6" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">日次付利の競争</text>
-<rect x="262.1" y="138.8" width="76.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="150.8" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">DC電力の地域合意</text>
-<rect x="262.1" y="380.4" width="76.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="392.4" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">保証会社経由の流出</text>
-<rect x="265.7" y="149.4" width="69.6" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="161.4" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">銅需要の鈍化懸念</text>
-<rect x="603.6" y="401.2" width="112.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="660.0" y="413.2" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">GPU担保融資の焦げ付き懸念</text>
-<rect x="258.5" y="355.8" width="84.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="367.8" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">化学品の反ダンピング</text>
-<rect x="258.5" y="195.3" width="84.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="207.3" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">AIエージェント攻撃</text>
-<rect x="636.0" y="188.6" width="48.0" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="200.6" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">JSR再編</text>
-<rect x="269.3" y="554.9" width="62.4" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="566.9" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">日越の装備協力</text>
-<rect x="628.8" y="465.0" width="62.4" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="477.0" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">オフィス賃料高</text>
-<rect x="262.1" y="401.7" width="76.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="413.7" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">通信網への偵察倍増</text>
-<rect x="262.1" y="338.0" width="76.8" height="17" rx="8" fill="white" stroke="#0891b2" stroke-width="1" opacity="0.97"/><text x="300.5" y="350.0" font-size="10.5" fill="#0891b2" text-anchor="middle" font-weight="600">介入で輸入物価抑制</text>
-<rect x="628.8" y="775.6" width="62.4" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="660.0" y="787.6" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">パート7%要求</text>
-<rect x="262.1" y="441.0" width="76.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="453.0" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">会員情報の大量流出</text>
-<rect x="272.9" y="526.4" width="55.2" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="538.4" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">減税と値上げ</text>
-<rect x="269.3" y="705.5" width="62.4" height="17" rx="8" fill="white" stroke="#0891b2" stroke-width="1" opacity="0.97"/><text x="300.5" y="717.5" font-size="10.5" fill="#0891b2" text-anchor="middle" font-weight="600">関税停止の延長</text>
-<rect x="625.2" y="381.6" width="69.6" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="393.6" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">個人マネーの争奪</text>
-<rect x="262.1" y="138.8" width="76.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="150.8" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">重工受注残10兆円</text>
-<rect x="280.1" y="251.2" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="263.2" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">米物価高</text>
-<rect x="272.9" y="546.6" width="55.2" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="558.6" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">短期売買課税</text>
-<rect x="628.8" y="701.8" width="62.4" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="660.0" y="713.8" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">消費支出の急減</text>
-<rect x="269.3" y="705.5" width="62.4" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="717.5" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">米で軽トラ販売</text>
-<rect x="272.9" y="348.5" width="55.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="360.5" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">拒否力の明記</text>
-<rect x="636.0" y="589.1" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="660.0" y="601.1" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">漏洩・障害</text>
-<rect x="280.1" y="533.6" width="40.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="545.6" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">共同備蓄</text>
-<rect x="254.9" y="594.2" width="91.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="606.2" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">ASEANデジタル統合</text>
-<rect x="258.5" y="624.8" width="84.0" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="636.8" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">米中通商の雪解け期待</text>
-<rect x="269.3" y="346.4" width="62.4" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="358.4" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">円安で所得流出</text>
-<rect x="272.9" y="285.4" width="55.2" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="297.4" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">農産物の不足</text>
-<rect x="262.1" y="673.6" width="76.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="685.6" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">米中接近と経済安保</text>
-<rect x="272.9" y="212.0" width="55.2" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="224.0" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">米利上げ観測</text>
-<rect x="265.7" y="716.2" width="69.6" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="728.2" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">ロシアの資産接収</text>
-<rect x="265.7" y="645.0" width="69.6" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="657.0" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">米中でAIルール</text>
-<rect x="269.3" y="631.0" width="62.4" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="643.0" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">鉱物の輸出規制</text>
-<rect x="272.9" y="152.7" width="55.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="164.7" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">DRAM逼迫</text>
-<rect x="265.7" y="589.2" width="69.6" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="601.2" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">価格転嫁ゼロ目標</text>
-<rect x="269.3" y="605.2" width="62.4" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="617.2" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">対米輸出の回復</text>
-<rect x="621.6" y="458.4" width="76.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="660.0" y="470.4" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">承継預金の金利競争</text>
-<rect x="258.5" y="143.2" width="84.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="155.2" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">DC建設停止で連鎖安</text>
-<rect x="265.7" y="329.6" width="69.6" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="341.6" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">12月1.5%へ</text>
-<rect x="258.5" y="380.4" width="84.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="392.4" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">委託先経由の大量流出</text>
-<rect x="262.1" y="631.0" width="76.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="643.0" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">鉱物の依存低減目標</text>
-<rect x="258.5" y="634.3" width="84.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="646.3" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">装置の対中規制拡大論</text>
-<rect x="632.4" y="319.3" width="55.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="331.3" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">国内生産回帰</text>
+<g class="elab" data-f="G3" data-t="M3"><rect x="280.1" y="226.0" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="238.0" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">国債費増</text></g>
+<g class="elab" data-f="G3" data-t="I6"><rect x="272.9" y="260.8" width="55.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="272.8" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">金利ある世界</text></g>
+<g class="elab" data-f="G3" data-t="I7"><rect x="280.1" y="253.4" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="265.4" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">市況悪化</text></g>
+<g class="elab" data-f="G1" data-t="M1"><rect x="280.1" y="72.8" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="84.8" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">原材料高</text></g>
+<g class="elab" data-f="G2" data-t="I5"><rect x="280.1" y="163.4" width="40.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="175.4" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">AI規制</text></g>
+<g class="elab" data-f="G2" data-t="M2"><rect x="280.1" y="158.4" width="40.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="170.4" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">AI投資</text></g>
+<g class="elab" data-f="G4" data-t="M3"><rect x="276.5" y="294.8" width="48.0" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="306.8" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">財政・予算</text></g>
+<g class="elab" data-f="G4" data-t="R2"><rect x="272.9" y="298.8" width="55.2" height="17" rx="8" fill="white" stroke="#0891b2" stroke-width="1" opacity="0.97"/><text x="300.5" y="310.8" font-size="10.5" fill="#0891b2" text-anchor="middle" font-weight="600">利上げ見送り</text></g>
+<g class="elab" data-f="G5" data-t="I9"><rect x="276.5" y="412.3" width="48.0" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="424.3" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">中国車規制</text></g>
+<g class="elab" data-f="G5" data-t="M4"><rect x="280.1" y="398.4" width="40.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="410.4" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">経済安保</text></g>
+<g class="elab" data-f="G6" data-t="R2"><rect x="280.1" y="418.4" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="430.4" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">欧州不安</text></g>
+<g class="elab" data-f="G6" data-t="M3"><rect x="272.9" y="450.4" width="55.2" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="462.4" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">ソブリン懸念</text></g>
+<g class="elab" data-f="G7" data-t="M3"><rect x="280.1" y="501.2" width="40.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="513.2" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">積極財政</text></g>
+<g class="elab" data-f="G7" data-t="M4"><rect x="272.9" y="536.0" width="55.2" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="548.0" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">安保・国産化</text></g>
+<g class="elab" data-f="I1" data-t="M1"><rect x="639.6" y="54.8" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="660.0" y="66.8" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">コスト高</text></g>
+<g class="elab" data-f="I4" data-t="M2"><rect x="636.0" y="285.7" width="48.0" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="297.7" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">半導体投資</text></g>
+<g class="elab" data-f="I5" data-t="M2"><rect x="639.6" y="333.0" width="40.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="345.0" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">AI投資</text></g>
+<g class="elab" data-f="I3" data-t="M4"><rect x="639.6" y="253.9" width="40.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="265.9" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">防衛国産</text></g>
+<g class="elab" data-f="I7" data-t="R4"><rect x="621.6" y="505.8" width="76.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="660.0" y="517.8" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">住宅・インフラ軟化</text></g>
+<g class="elab" data-f="I10" data-t="M5"><rect x="632.4" y="728.2" width="55.2" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="660.0" y="740.2" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">値上げ・選別</text></g>
+<g class="elab" data-f="I12" data-t="M4"><rect x="628.8" y="824.2" width="62.4" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="660.0" y="836.2" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">創薬・経済安保</text></g>
+<g class="elab" data-f="M1" data-t="R4"><rect x="969.6" y="148.8" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="990.0" y="160.8" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">家計圧迫</text></g>
+<g class="elab" data-f="M2" data-t="R1"><rect x="969.6" y="175.2" width="40.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="990.0" y="187.2" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">構造買い</text></g>
+<g class="elab" data-f="M2" data-t="R2"><rect x="969.6" y="212.8" width="40.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="990.0" y="224.8" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">AI相場</text></g>
+<g class="elab" data-f="M3" data-t="R2"><rect x="969.6" y="298.0" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="990.0" y="310.0" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">財政懸念</text></g>
+<g class="elab" data-f="M4" data-t="R1"><rect x="966.0" y="399.6" width="48.0" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="990.0" y="411.6" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">国産化買い</text></g>
+<g class="elab" data-f="M5" data-t="R4"><rect x="969.6" y="543.6" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="990.0" y="555.6" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">消費停滞</text></g>
+<g class="elab" data-f="I8" data-t="M4"><rect x="639.6" y="580.7" width="40.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="660.0" y="592.7" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">防御投資</text></g>
+<g class="elab" data-f="G4" data-t="R3"><rect x="276.5" y="300.4" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="312.4" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">利上げ観測</text></g>
+<g class="elab" data-f="G7" data-t="R3"><rect x="280.1" y="524.8" width="40.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="536.8" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">日銀容認</text></g>
+<g class="elab" data-f="I4" data-t="R2"><rect x="636.0" y="270.5" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="660.0" y="282.5" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">装置株売り</text></g>
+<g class="elab" data-f="I8" data-t="M5"><rect x="636.0" y="597.5" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="660.0" y="609.5" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">信頼コスト</text></g>
+<g class="elab" data-f="I6" data-t="M4"><rect x="632.4" y="432.0" width="55.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="444.0" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">M&amp;A・再編</text></g>
+<g class="elab" data-f="G4" data-t="R1"><rect x="272.9" y="279.2" width="55.2" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="291.2" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">CPI上振れ</text></g>
+<g class="elab" data-f="I2" data-t="M1"><rect x="636.0" y="120.2" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="660.0" y="132.2" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">素材値上げ</text></g>
+<g class="elab" data-f="G2" data-t="M3"><rect x="280.1" y="175.2" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="187.2" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">信用収縮</text></g>
+<g class="elab" data-f="G2" data-t="R1"><rect x="280.1" y="123.6" width="40.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="135.6" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">AI選別</text></g>
+<g class="elab" data-f="G5" data-t="I4"><rect x="272.9" y="377.1" width="55.2" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="389.1" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">技術囲い込み</text></g>
+<g class="elab" data-f="I9" data-t="M4"><rect x="621.6" y="628.1" width="76.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="660.0" y="640.1" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">SDV・欧州現地化</text></g>
+<g class="elab" data-f="G7" data-t="I10"><rect x="269.3" y="578.6" width="62.4" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="590.6" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">減税・外食支援</text></g>
+<g class="elab" data-f="G8" data-t="I2"><rect x="276.5" y="544.2" width="48.0" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="556.2" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">資源・食料</text></g>
+<g class="elab" data-f="G8" data-t="M3"><rect x="276.5" y="588.0" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="600.0" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">新興国資金</text></g>
+<g class="elab" data-f="G2" data-t="M4"><rect x="272.9" y="174.0" width="55.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="186.0" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">AIロボ実装</text></g>
+<g class="elab" data-f="G6" data-t="I3"><rect x="280.1" y="435.3" width="40.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="447.3" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">防衛需要</text></g>
+<g class="elab" data-f="G6" data-t="I9"><rect x="272.9" y="481.1" width="55.2" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="493.1" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">EV優遇除外</text></g>
+<g class="elab" data-f="G1" data-t="R3"><rect x="269.3" y="112.0" width="62.4" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="124.0" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">補助金で円売り</text></g>
+<g class="elab" data-f="G9" data-t="I3"><rect x="272.9" y="623.7" width="55.2" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="635.7" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">防衛予算審議</text></g>
+<g class="elab" data-f="G1" data-t="R4"><rect x="276.5" y="131.6" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="143.6" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">電気代最高</text></g>
+<g class="elab" data-f="G1" data-t="I3"><rect x="280.1" y="73.3" width="40.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="85.3" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">中東有事</text></g>
+<g class="elab" data-f="G3" data-t="R1"><rect x="254.9" y="210.4" width="91.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="222.4" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">金利低下で内需・不動産</text></g>
+<g class="elab" data-f="G5" data-t="R1"><rect x="262.1" y="330.0" width="76.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="342.0" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">セキュリティー株高</text></g>
+<g class="elab" data-f="I1" data-t="M4"><rect x="618.0" y="123.2" width="84.0" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="660.0" y="135.2" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">再エネ見直し・新技術</text></g>
+<g class="elab" data-f="G7" data-t="I3"><rect x="272.9" y="486.1" width="55.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="498.1" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">重点16項目</text></g>
+<g class="elab" data-f="I8" data-t="R1"><rect x="625.2" y="530.3" width="69.6" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="542.3" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">セキュリティー株</text></g>
+<g class="elab" data-f="I11" data-t="R4"><rect x="628.8" y="767.2" width="62.4" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="660.0" y="779.2" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">賃上げ要求6%</text></g>
+<g class="elab" data-f="G2" data-t="I7"><rect x="272.9" y="202.6" width="55.2" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="214.6" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">DC立地規制</text></g>
+<g class="elab" data-f="G1" data-t="I10"><rect x="283.7" y="147.8" width="33.6" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="159.8" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">肥料高</text></g>
+<g class="elab" data-f="G7" data-t="R1"><rect x="276.5" y="485.6" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="497.6" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">防衛増税論</text></g>
+<g class="elab" data-f="I12" data-t="R1"><rect x="639.6" y="773.8" width="40.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="785.8" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">新薬株高</text></g>
+<g class="elab" data-f="G9" data-t="I7"><rect x="262.1" y="684.2" width="76.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="696.2" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">反DCで立地見直し</text></g>
+<g class="elab" data-f="I9" data-t="R1"><rect x="632.4" y="577.7" width="55.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="589.7" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">ロボタクシー</text></g>
+<g class="elab" data-f="G1" data-t="I2"><rect x="276.5" y="80.6" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="92.6" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">肥料原料高</text></g>
+<g class="elab" data-f="G8" data-t="I9"><rect x="272.9" y="618.7" width="55.2" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="630.7" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">中国需要不足</text></g>
+<g class="elab" data-f="I1" data-t="R1"><rect x="632.4" y="72.8" width="55.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="84.8" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">蓄電・重電株</text></g>
+<g class="elab" data-f="G9" data-t="R3"><rect x="265.7" y="644.4" width="69.6" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="656.4" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">ドル安・金利低下</text></g>
+<g class="elab" data-f="G1" data-t="I1"><rect x="258.5" y="70.0" width="84.0" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="82.0" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">原発・ガス火力の新設</text></g>
+<g class="elab" data-f="G4" data-t="I9"><rect x="265.7" y="343.5" width="69.6" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="355.5" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">車ローン金利上昇</text></g>
+<g class="elab" data-f="G1" data-t="I9"><rect x="280.1" y="155.1" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="167.1" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">燃料費増</text></g>
+<g class="elab" data-f="I9" data-t="M5"><rect x="636.0" y="644.9" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="660.0" y="656.9" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">物流費転嫁</text></g>
+<g class="elab" data-f="I3" data-t="R1"><rect x="636.0" y="203.5" width="48.0" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="215.5" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">防衛・原潜</text></g>
+<g class="elab" data-f="G2" data-t="I6"><rect x="262.1" y="174.0" width="76.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="186.0" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">AI大型IPO販売</text></g>
+<g class="elab" data-f="I2" data-t="R1"><rect x="628.8" y="138.2" width="62.4" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="150.2" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">上方修正・増配</text></g>
+<g class="elab" data-f="G3" data-t="R3"><rect x="276.5" y="231.6" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="243.6" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">海外利上げ</text></g>
+<g class="elab" data-f="G5" data-t="I5"><rect x="269.3" y="387.8" width="62.4" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="399.8" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">買収審査の阻止</text></g>
+<g class="elab" data-f="G2" data-t="I2"><rect x="265.7" y="131.4" width="69.6" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="143.4" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">銅需要の鈍化懸念</text></g>
+<g class="elab" data-f="I6" data-t="R2"><rect x="603.6" y="419.2" width="112.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="660.0" y="431.2" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">GPU担保融資の焦げ付き懸念</text></g>
+<g class="elab" data-f="G5" data-t="I2"><rect x="258.5" y="337.8" width="84.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="349.8" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">化学品の反ダンピング</text></g>
+<g class="elab" data-f="G2" data-t="I8"><rect x="258.5" y="213.3" width="84.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="225.3" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">AIエージェント攻撃</text></g>
+<g class="elab" data-f="I2" data-t="M4"><rect x="636.0" y="170.6" width="48.0" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="182.6" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">JSR再編</text></g>
+<g class="elab" data-f="G8" data-t="I3"><rect x="269.3" y="572.9" width="62.4" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="584.9" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">日越の装備協力</text></g>
+<g class="elab" data-f="I7" data-t="R1"><rect x="628.8" y="447.0" width="62.4" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="459.0" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">オフィス賃料高</text></g>
+<g class="elab" data-f="G5" data-t="I8"><rect x="262.1" y="419.7" width="76.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="431.7" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">通信網への偵察倍増</text></g>
+<g class="elab" data-f="G4" data-t="R4"><rect x="262.1" y="320.0" width="76.8" height="17" rx="8" fill="white" stroke="#0891b2" stroke-width="1" opacity="0.97"/><text x="300.5" y="332.0" font-size="10.5" fill="#0891b2" text-anchor="middle" font-weight="600">介入で輸入物価抑制</text></g>
+<g class="elab" data-f="I11" data-t="M5"><rect x="628.8" y="793.6" width="62.4" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="660.0" y="805.6" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">パート7%要求</text></g>
+<g class="elab" data-f="G5" data-t="I10"><rect x="262.1" y="423.0" width="76.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="435.0" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">会員情報の大量流出</text></g>
+<g class="elab" data-f="G7" data-t="R4"><rect x="272.9" y="544.4" width="55.2" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="556.4" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">減税と値上げ</text></g>
+<g class="elab" data-f="I6" data-t="R1"><rect x="625.2" y="381.6" width="69.6" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="393.6" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">個人マネーの争奪</text></g>
+<g class="elab" data-f="G2" data-t="I1"><rect x="262.1" y="138.8" width="76.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="150.8" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">重工受注残10兆円</text></g>
+<g class="elab" data-f="G3" data-t="R4"><rect x="280.1" y="251.2" width="40.8" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="263.2" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">米物価高</text></g>
+<g class="elab" data-f="G7" data-t="I7"><rect x="272.9" y="546.6" width="55.2" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="558.6" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">短期売買課税</text></g>
+<g class="elab" data-f="I10" data-t="R4"><rect x="628.8" y="701.8" width="62.4" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="660.0" y="713.8" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">消費支出の急減</text></g>
+<g class="elab" data-f="G9" data-t="I9"><rect x="269.3" y="705.5" width="62.4" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="717.5" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">米で軽トラ販売</text></g>
+<g class="elab" data-f="G5" data-t="I3"><rect x="272.9" y="348.5" width="55.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="360.5" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">拒否力の明記</text></g>
+<g class="elab" data-f="I8" data-t="R4"><rect x="636.0" y="589.1" width="48.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="660.0" y="601.1" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">漏洩・障害</text></g>
+<g class="elab" data-f="G8" data-t="I1"><rect x="280.1" y="533.6" width="40.8" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="545.6" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">共同備蓄</text></g>
+<g class="elab" data-f="G8" data-t="I5"><rect x="254.9" y="594.2" width="91.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="606.2" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">ASEANデジタル統合</text></g>
+<g class="elab" data-f="G9" data-t="R2"><rect x="258.5" y="624.8" width="84.0" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="636.8" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">米中通商の雪解け期待</text></g>
+<g class="elab" data-f="G4" data-t="M5"><rect x="269.3" y="346.4" width="62.4" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="358.4" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">円安で所得流出</text></g>
+<g class="elab" data-f="G3" data-t="I10"><rect x="272.9" y="285.4" width="55.2" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="297.4" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">農産物の不足</text></g>
+<g class="elab" data-f="G9" data-t="M4"><rect x="262.1" y="673.6" width="76.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="685.6" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">米中接近と経済安保</text></g>
+<g class="elab" data-f="G3" data-t="R2"><rect x="272.9" y="212.0" width="55.2" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="224.0" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">米利上げ観測</text></g>
+<g class="elab" data-f="G9" data-t="I10"><rect x="265.7" y="716.2" width="69.6" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="728.2" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">ロシアの資産接収</text></g>
+<g class="elab" data-f="G9" data-t="I5"><rect x="265.7" y="645.0" width="69.6" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="657.0" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">米中でAIルール</text></g>
+<g class="elab" data-f="G2" data-t="I4"><rect x="272.9" y="170.7" width="55.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="182.7" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">DRAM逼迫</text></g>
+<g class="elab" data-f="G7" data-t="I11"><rect x="265.7" y="571.2" width="69.6" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="583.2" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">価格転嫁ゼロ目標</text></g>
+<g class="elab" data-f="G9" data-t="R1"><rect x="269.3" y="623.2" width="62.4" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="635.2" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">対米輸出の回復</text></g>
+<g class="elab" data-f="I6" data-t="R4"><rect x="621.6" y="440.4" width="76.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="660.0" y="452.4" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">承継預金の金利競争</text></g>
+<g class="elab" data-f="G2" data-t="R2"><rect x="258.5" y="161.2" width="84.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="173.2" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">DC建設停止で連鎖安</text></g>
+<g class="elab" data-f="G4" data-t="I6"><rect x="265.7" y="311.6" width="69.6" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="300.5" y="323.6" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">12月1.5%へ</text></g>
+<g class="elab" data-f="G5" data-t="I6"><rect x="258.5" y="398.4" width="84.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="410.4" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">委託先経由の大量流出</text></g>
+<g class="elab" data-f="G9" data-t="I2"><rect x="262.1" y="613.0" width="76.8" height="17" rx="8" fill="white" stroke="#94a3b8" stroke-width="1" opacity="0.97"/><text x="300.5" y="625.0" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="600">鉱物の依存低減目標</text></g>
+<g class="elab" data-f="G9" data-t="I4"><rect x="258.5" y="652.3" width="84.0" height="17" rx="8" fill="white" stroke="#dc2626" stroke-width="1" opacity="0.97"/><text x="300.5" y="664.3" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600">装置の対中規制拡大論</text></g>
+<g class="elab" data-f="I4" data-t="M4"><rect x="632.4" y="301.3" width="55.2" height="17" rx="8" fill="white" stroke="#16a34a" stroke-width="1" opacity="0.97"/><text x="660.0" y="313.3" font-size="10.5" fill="#16a34a" text-anchor="middle" font-weight="600">国内生産回帰</text></g>
 </svg></div><div class="legend"><span class="lg"><span class="dot" style="background:#475569"></span><b>起点</b></span>
  <span class="lg"><span class="dot" style="background:#16a34a"></span>ポジ</span><span class="lg"><span class="dot" style="background:#dc2626"></span>ネガ</span>
  <span class="lg"><span class="dot" style="background:#d97706"></span>混在</span><span class="lg"><span class="sw" style="border-color:#16a34a"></span>プラス波及</span>
@@ -781,4 +747,36 @@ function bnShowPop(i){var p=window.__BNPOPS__[i];if(!p)return;
  b.innerHTML=h;
  document.getElementById('bnov').classList.add('on');document.getElementById('bnpop').classList.add('on');}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')bnClose();});
-</script></body></html>
+</script><!--uip:flow-->
+<script id="uip-flow">
+(function(){
+ var svgs=[].slice.call(document.querySelectorAll('svg.dense'));
+ if(!svgs.length) return;
+ svgs.forEach(function(sv){
+  var host=sv.parentNode; if(!host||host.querySelector(':scope > .uip-dnote')) return;
+  var n=document.createElement('div'); n.className='uip-dnote';
+  n.innerHTML='<b>濃い線</b>＝最近加わったつながり、<b>薄い線</b>＝それ以前。ボックスにカーソルを合わせるとそのつながりだけを表示し、クリック（スマホはタップ）で詳細を開きます。';
+  host.parentNode.insertBefore(n, host.nextSibling);
+ });
+ function clear(sv){ sv.classList.remove('hl'); [].forEach.call(sv.querySelectorAll('.on'),function(x){x.classList.remove('on')}); }
+ function focus(sv,id){
+  clear(sv); sv.classList.add('hl');
+  var keep={}; keep[id]=1;
+  [].forEach.call(sv.querySelectorAll('.fe,.elab'),function(e){
+   var f=e.getAttribute('data-f'),t=e.getAttribute('data-t');
+   if(f===id||t===id){ e.classList.add('on'); keep[f]=1; keep[t]=1; }
+  });
+  [].forEach.call(sv.querySelectorAll('.fnode'),function(g){ if(keep[g.getAttribute('data-n')]) g.classList.add('on'); });
+ }
+ document.addEventListener('mouseover',function(ev){
+  var g=ev.target.closest&&ev.target.closest('svg.dense .fnode'); if(!g) return;
+  focus(g.ownerSVGElement||g.closest('svg'), g.getAttribute('data-n'));
+ });
+ document.addEventListener('mouseout',function(ev){
+  var g=ev.target.closest&&ev.target.closest('svg.dense .fnode'); if(!g) return;
+  var to=ev.relatedTarget; if(to&&g.contains(to)) return;
+  clear(g.ownerSVGElement||g.closest('svg'));
+ });
+})();
+</script>
+<!--/uip:flow--></body></html>

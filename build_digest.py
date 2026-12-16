@@ -143,7 +143,7 @@ def build_svg(flow, news=None, idbase=0, node_news=None, node_meta=None):
         idx=idbase+len(pops); pops.append({"t":l1,"s":l2,"tag":s["tag"],"color":s["bar"],"sent":sent,
             "news":nw,"extra":extra,"desc":desc,"why":why,"ins":ins,"outs":outs,"companies":comps})
         o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{HH}" rx="10" fill="transparent"/>')
-        return f'<g class="fnode" style="cursor:pointer" onclick="bnShowPop({idx})">'+"\n".join(o)+'</g>'
+        return f'<g class="fnode" data-n="{esc(nid)}" style="cursor:pointer" onclick="bnShowPop({idx})">'+"\n".join(o)+'</g>'
     def _col(nid): return NODES[nid][0]
     def _gutter_r(c):
         rc=COLX[c]+COLW[c]
@@ -155,31 +155,41 @@ def build_svg(flow, news=None, idbase=0, node_news=None, node_meta=None):
         fl,fr,fy=anc(f); tl,tr,ty=anc(t)
         if ct>cf:  # 前進（左→右）：ラベルは源泉列の右側ガターへ
             x1,y1=fr,fy; x2,y2=tl,ty; dx=x2-x1; c1x=x1+dx*0.45; c2x=x2-dx*0.45
-            p=f'<path d="M {x1} {y1} C {c1x} {y1} {c2x} {y2} {x2} {y2}" fill="none" stroke="{color}" stroke-width="2.2"{dash} marker-end="url(#ah_{k})" opacity="0.9"/>'
+            p=f'<path class="fe" data-f="{esc(f)}" data-t="{esc(t)}" d="M {x1} {y1} C {c1x} {y1} {c2x} {y2} {x2} {y2}" fill="none" stroke="{color}" stroke-width="2.2"{dash} marker-end="url(#ah_{k})" opacity="0.9"/>'
             lx=_gutter_r(cf); ly=y1+(y2-y1)*0.14+(-9 if i%2==0 else 9)
         elif cf==ct:  # 同一列（縦）：ガターへ迂回。末尾列は左、それ以外は右
             if (cf+1) in COLX: gx=_gutter_r(cf); x1,y1=fr,fy; x2,y2=tr,ty
             else: gx=_gutter_l(cf); x1,y1=fl,fy; x2,y2=tl,ty
-            p=f'<path d="M {x1} {y1} C {gx} {y1} {gx} {y2} {x2} {y2}" fill="none" stroke="{color}" stroke-width="2"{dash} marker-end="url(#ah_{k})" opacity="0.85"/>'
+            p=f'<path class="fe" data-f="{esc(f)}" data-t="{esc(t)}" d="M {x1} {y1} C {gx} {y1} {gx} {y2} {x2} {y2}" fill="none" stroke="{color}" stroke-width="2"{dash} marker-end="url(#ah_{k})" opacity="0.85"/>'
             lx=gx; ly=(y1+y2)/2+(-9 if i%2==0 else 9)
         else:  # 後退（右→左）フォールバック：源泉列の左ガターへ
             gx=_gutter_l(cf); x1,y1=fl,fy; x2,y2=tr,ty
-            p=f'<path d="M {x1} {y1} C {gx} {y1} {gx} {y2} {x2} {y2}" fill="none" stroke="{color}" stroke-width="2"{dash} marker-end="url(#ah_{k})" opacity="0.85"/>'
+            p=f'<path class="fe" data-f="{esc(f)}" data-t="{esc(t)}" d="M {x1} {y1} C {gx} {y1} {gx} {y2} {x2} {y2}" fill="none" stroke="{color}" stroke-width="2"{dash} marker-end="url(#ah_{k})" opacity="0.85"/>'
             lx=gx; ly=(y1+y2)/2+(-9 if i%2==0 else 9)
         wpx=len(label)*7.2+12
-        lab=(f'<rect x="{lx-wpx/2:.1f}" y="{ly-11:.1f}" width="{wpx:.1f}" height="17" rx="8" fill="white" stroke="{color}" stroke-width="1" opacity="0.97"/>'
-             f'<text x="{lx:.1f}" y="{ly+1:.1f}" font-size="10.5" fill="{color}" text-anchor="middle" font-weight="600">{esc(label)}</text>')
+        lab=(f'<g class="elab" data-f="{esc(f)}" data-t="{esc(t)}"><rect x="{lx-wpx/2:.1f}" y="{ly-11:.1f}" width="{wpx:.1f}" height="17" rx="8" fill="white" stroke="{color}" stroke-width="1" opacity="0.97"/>'
+             f'<text x="{lx:.1f}" y="{ly+1:.1f}" font-size="10.5" fill="{color}" text-anchor="middle" font-weight="600">{esc(label)}</text></g>')
         return p,lab
     VH=int(max(v[1] for v in NODES.values())+HH+40)
-    P=[f'<svg viewBox="0 0 1290 {VH}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;min-width:980px" font-family="-apple-system,\'Hiragino Sans\',\'Noto Sans JP\',sans-serif">','<defs>']
+    # 線が多い図（全体連動マップ・業界構造マップ）は同じ組み合わせの線を1本にまとめ、
+    # 通常は薄く表示してラベルを隠す。ノードに触れるとそのつながりだけを強調（ui_polish.py のJS）
+    _seen={}
+    for _i,_e in enumerate(EDGES):
+        if _e[0] in NODES and _e[1] in NODES: _seen[(_e[0],_e[1])]=_i
+    DRAW=[EDGES[_i] for _i in sorted(_seen.values())]
+    dense=len(DRAW)>28
+    _newk=set((e[0],e[1]) for e in DRAW[-12:]) if dense else set()
+    P=[f'<svg class="bflow{" dense" if dense else ""}" viewBox="0 0 1290 {VH}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;min-width:980px" font-family="-apple-system,\'Hiragino Sans\',\'Noto Sans JP\',sans-serif">','<defs>']
     for k,c in EKIND.items():
         P.append(f'<marker id="ah_{k}" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="{c}"/></marker>')
     P.append('</defs>')
     for col,t in [(1,'起点ドライバー'),(2,'第一次の波及（業界）'),(3,'伝播メカニズム'),(4,'市場・帰結')]:
         P.append(f'<text x="{COLX[col]+COLW[col]/2}" y="24" font-size="12.5" fill="#94a3b8" text-anchor="middle" font-weight="700" letter-spacing="1">{esc(t)}</text>')
     paths=[];labels=[]
-    for i,e in enumerate(EDGES):
-        p,lab=epath(e[0],e[1],e[2],e[3],i); paths.append(p); labels.append(lab)
+    for i,e in enumerate(DRAW):
+        p,lab=epath(e[0],e[1],e[2],(e[3] if len(e)>3 else ""),i)
+        if (e[0],e[1]) in _newk: p=p.replace('class="fe"','class="fe fnew"',1)
+        paths.append(p); labels.append(lab)
     P.extend(paths)
     for nid in NODES: P.append(nbox(nid))
     P.extend(labels); P.append('</svg>'); return "\n".join(P), pops
