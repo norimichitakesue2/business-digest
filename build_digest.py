@@ -434,7 +434,7 @@ def render_index(outdir):
 <title>ビジネスニュース・ダイジェスト ダッシュボード</title><style>{CSS}{MODAL_CSS}{NAV_CSS}{DLIST_CSS}{SUM_CSS}{OV_CSS}{STORY_CSS}{UPD_CSS}</style></head><body><div class="wrap">
  <header><div class="eyebrow">BUSINESS NEWS — DASHBOARD</div><h1>ビジネスニュース・ダッシュボード</h1>
    <div class="sub">今日の変化・いまの全体像（2026年）・問いで追う掘り下げ・日次ダイジェスト一覧</div>{latest}
-   <nav class="toc"><a href="#today">今日の変化</a><a href="./world.html">🌐 世界の流れ</a><a href="./stocks.html">📈 株価×ニュース</a><a href="./network.html">🏢 企業のつながり</a><a href="#master">いまの全体像</a><a href="./sectors.html">業界構造マップ</a><a href="#deep">掘り下げ（問い）</a><a href="./updates.html">更新ログ</a><a href="./companies.html">企業分析</a><a href="./predictions.html">今後の予測</a>{'<a href="#month">月次まとめ</a>' if month_block else ''}<a href="#list">日次一覧</a></nav></header>
+   <nav class="toc"><a href="#today">今日の変化</a><a href="#master">いまの全体像</a><a href="#deep">掘り下げ（問い）</a>{'<a href="#month">月次まとめ</a>' if month_block else ''}<a href="#list">日次一覧</a></nav></header>
  {_today_box(outdir)}
  {WB.index_teaser(outdir) if WB else ""}
  {SB.index_teaser(outdir) if SB else ""}
@@ -1247,9 +1247,12 @@ def _upd_rows(u, compact=False):
     if u["sums"]:
         rows.append(("総評を更新","".join(f'<a class="uchip" href="./sectors.html#sec-{esc(k)}">{esc(n)}</a>' for k,n in u["sums"])))
     if u["mf"] and u["mf"].get("changes"):
-        lab={"new":"追加","sent":"符号変化","title":"見出し変更","del":"削除"}
+        lab={"new":"追加","sent":"評価の変化","title":"見出し変更","del":"削除"}
+        _SJ={"pos":"追い風","neg":"逆風","mix":"まちまち","drv":"起点"}
+        def _sj(t):
+            return "→".join(_SJ.get(x.strip(),x.strip()) for x in str(t).replace("->","→").split("→"))
         ch=u["mf"]["changes"]
-        rows.append(("全体連動マップ","".join(f'<span class="uchip">{lab[c[0]]}：{esc(c[1])}{("（"+esc(c[2])+"）") if c[0]=="sent" else ""}</span>' for c in ch[:8])+(f'<span class="uchip">他{len(ch)-8}件</span>' if len(ch)>8 else "")))
+        rows.append(("全体連動マップ","".join(f'<span class="uchip">{lab.get(c[0],c[0])}：{esc(c[1])}{("（"+esc(_sj(c[2]))+"）") if c[0]=="sent" and len(c)>2 else ""}</span>' for c in ch[:8])+(f'<span class="uchip">他{len(ch)-8}件</span>' if len(ch)>8 else "")))
     if u["deeps"]:
         rows.append(("掘り下げ","".join(f'<div>🔎 {esc(t)}{("<span style=color:#64748b>（"+esc(q)+"）</span>") if q and not compact else ""}</div>' for t,q in u["deeps"])))
     if u["leads"]:
@@ -1378,5 +1381,10 @@ if __name__=="__main__":
     nmv=WB.render_world(outdir) if WB else 0
     nstk=SB.render_stocks(outdir) if SB else 0
     nnet=NB.render_network(outdir) if NB else 0
+    try:
+        import ui_polish as _UIP
+        _nui=_UIP.apply(outdir)
+    except Exception as _e:
+        _nui=f"skip({_e})"
     smsg=f"{nsec}" + (f" (+{sadd[0]}sec/+{sadd[1]}node/+{sadd[2]}edge)" if any(sadd) else "")
-    print(f"wrote {out} | index: {n} digests, deepdive {nd} (+{added}), trends {nt} | companies {ncomp} (+{cadd}), predictions {npred} (+{padd}) | month {ym} | sectors {smsg} | stories {nst} (+{st_new}new/{st_as}assigned) | masterflow changes {nmf} | updates {nup}days | world news +{wadd[0]} moves {nmv} (+{wadd[1]}) | stocks {nstk} cards (+{sadd_px[0]}px/{sadd_px[1]}views) | network {nnet} links")
+    print(f"wrote {out} | index: {n} digests, deepdive {nd} (+{added}), trends {nt} | companies {ncomp} (+{cadd}), predictions {npred} (+{padd}) | month {ym} | sectors {smsg} | stories {nst} (+{st_new}new/{st_as}assigned) | masterflow changes {nmf} | updates {nup}days | world news +{wadd[0]} moves {nmv} (+{wadd[1]}) | stocks {nstk} cards (+{sadd_px[0]}px/{sadd_px[1]}views) | network {nnet} links | ui {_nui} pages")

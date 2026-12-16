@@ -68,7 +68,59 @@
 .bncon{font-size:13px;font-weight:700;color:#0f172a;white-space:nowrap}
 .bncor{font-size:11.5px;color:#64748b;line-height:1.4}
 .fnode:hover rect:first-child{stroke:#94a3b8;stroke-width:2}
-</style></head><body><div class="wrap">
+</style><!--uip:css-->
+<style id="uip-css">
+html{scroll-padding-top:56px;-webkit-text-size-adjust:100%}
+.uipnav{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.96);backdrop-filter:saturate(1.4) blur(6px);-webkit-backdrop-filter:saturate(1.4) blur(6px);border-bottom:1px solid rgba(255,255,255,.08)}
+.uipnav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:0 14px;height:44px}
+.uipnav .brand{font:700 12px/1 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;letter-spacing:.08em;color:#fff;text-decoration:none;white-space:nowrap;margin-right:8px}
+.uipnav .brand span{color:#93c5fd}
+.uipnav .links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);padding-right:24px}
+.uipnav .links::-webkit-scrollbar{display:none}
+.uipnav .links a{flex:none;font:500 12.5px/1 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#cbd5e1;text-decoration:none;padding:8px 10px;border-radius:7px;white-space:nowrap}
+.uipnav .links a:hover{background:rgba(255,255,255,.08);color:#fff}
+.uipnav .links a.on{background:#fff;color:#0f172a;font-weight:700}
+@media(max-width:640px){.uipnav .brand{display:none}.uipnav .in{padding:0 8px}}
+/* the old per-page "back to dashboard" links are replaced by the bar */
+.home:has(> a[href="./index.html"]:only-child){display:none}
+/* mobile fixes */
+@media(max-width:860px){
+ .row1,.row2{grid-template-columns:minmax(0,1fr)!important}
+ header,.bar{padding-left:14px!important;padding-right:14px!important}
+ .wrap{padding-left:12px;padding-right:12px}
+ input[type=search]{max-width:100%}
+}
+table.mx{display:block;overflow-x:auto;max-width:100%}
+.card{min-width:0}
+/* 6-column "news x stock reaction" tables become cards on phones */
+@media(max-width:640px){
+ .sttab .tw,.tw:has(> table.uip-st){overflow:visible}
+ .sttab thead,table.uip-st thead{display:none}
+ .sttab table,.sttab tbody,table.uip-st,table.uip-st tbody{display:block;width:100%}
+ .sttab tr,table.uip-st tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:3px 12px;padding:10px 0;border-bottom:1px solid #e5e7eb;align-items:start}
+ .sttab td,table.uip-st td{border:0!important;padding:0!important}
+ .sttab td:nth-child(1),table.uip-st td:nth-child(1){grid-column:1;grid-row:1}
+ .sttab td:nth-child(3),table.uip-st td:nth-child(3){grid-column:2;grid-row:1}
+ .sttab td:nth-child(4),table.uip-st td:nth-child(4){grid-column:3;grid-row:1}
+ .sttab td:nth-child(3)::before,table.uip-st td:nth-child(3)::before{content:"当日 ";font-size:10px;color:#94a3b8}
+ .sttab td:nth-child(4)::before,table.uip-st td:nth-child(4)::before{content:"対日経 ";font-size:10px;color:#94a3b8}
+ .sttab td:nth-child(2),table.uip-st td:nth-child(2),.sttab td:nth-child(5),table.uip-st td:nth-child(5),.sttab td:nth-child(6),table.uip-st td:nth-child(6){grid-column:1/-1}
+ .sttab td:nth-child(6),table.uip-st td:nth-child(6){font-size:12px;color:#64748b}
+}
+/* stocks.html: first cards only + folded event lists */
+body:not(.uip-all) #cards .sc.uip-lim{display:none!important}
+.uip-more{display:block;margin:16px auto 0;border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:999px;padding:9px 22px;font-size:13px;font-weight:600;cursor:pointer}
+.uip-more:hover{background:#f1f5f9}
+.evl.uip-fold li.uip-x{display:none}
+.evl .uip-evm{list-style:none;font-size:12px;color:#2563eb;cursor:pointer;padding:5px 0;border:0}
+/* sectors.html: one sector at a time */
+body.uip-one section[id^="sec-"]:not(.uip-show){display:none}
+.uip-secbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 0;font-size:12.5px;color:#64748b}
+.uip-secbar button{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;color:#0f172a}
+.uipnav .links a:focus-visible,.uip-more:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
+@media (prefers-color-scheme:dark){.uip-more,.uip-secbar button{background:#1b1e24;color:#e8eaee;border-color:#2c313a}}
+</style>
+<!--/uip:css--></head><body><!--uip:nav--><nav class="uipnav" aria-label="サイト内ナビゲーション"><div class="in"><a class="brand" href="./index.html">BUSINESS <span>DIGEST</span></a><div class="links"><a href="./index.html">ダッシュボード</a><a href="./latest.html" class="on" aria-current="page">日次ダイジェスト</a><a href="./world.html">世界の流れ</a><a href="./stocks.html">株価×ニュース</a><a href="./network.html">企業のつながり</a><a href="./sectors.html">業界構造マップ</a><a href="./deepdives.html">掘り下げ</a><a href="./companies.html">企業分析</a><a href="./predictions.html">今後の予測</a><a href="./updates.html">更新ログ</a></div></div></nav><!--/uip:nav--><div class="wrap">
  <header><div class="eyebrow">BUSINESS NEWS — DAILY DIGEST</div><h1>ビジネスニュース・デイリーダイジェスト</h1>
    <div class="sub">2026年7月24日（金） ／ 国内中心＋主要海外　|　全21トピック・企業12社・予測6件</div>
    <div class="home"><a href="./index.html">← ダッシュボード（業界の動き・掘り下げライブラリ・過去一覧）へ</a></div>
