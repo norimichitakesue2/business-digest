@@ -112,6 +112,20 @@ table.mx{display:block;overflow-x:auto;max-width:100%}
  .sttab td:nth-child(2),table.uip-st td:nth-child(2),.sttab td:nth-child(5),table.uip-st td:nth-child(5),.sttab td:nth-child(6),table.uip-st td:nth-child(6){grid-column:1/-1}
  .sttab td:nth-child(6),table.uip-st td:nth-child(6){font-size:12px;color:#64748b}
 }
+/* flow maps: tap to pin the highlight, details via the bottom bar */
+svg.bflow .fe,svg.bflow .elab,svg.bflow .fnode{transition:opacity .12s}
+svg.bflow.hl .fe{opacity:.06}
+svg.bflow.hl .fe.on{opacity:1;stroke-width:2.6}
+svg.bflow.hl .elab{opacity:.12}
+svg.bflow.hl .elab.on{opacity:1}
+svg.bflow.hl .fnode{opacity:.28}
+svg.bflow.hl .fnode.on{opacity:1}
+svg.bflow .fnode.sel rect:first-child{stroke:#2563eb;stroke-width:3}
+.uip-selbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,160%);display:flex;align-items:center;gap:10px;max-width:min(560px,94vw);background:#0f172a;color:#fff;border-radius:999px;padding:8px 8px 8px 18px;box-shadow:0 10px 30px rgba(15,23,42,.3);z-index:55;transition:transform .18s}
+.uip-selbar.on{transform:translate(-50%,0)}
+.uip-selbar .t{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.uip-selbar .go{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.uip-selbar .x{border:0;background:rgba(255,255,255,.14);color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;line-height:1;cursor:pointer;flex:none}
 /* dense flow diagrams (overall map, sector maps): faint lines, focus on hover */
 svg.dense .fe{opacity:.16;stroke-width:1.3;transition:opacity .12s}
 svg.dense .fe.fnew{opacity:.62;stroke-width:2}

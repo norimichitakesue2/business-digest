@@ -107,6 +107,20 @@ table.mx{display:block;overflow-x:auto;max-width:100%}
  .sttab td:nth-child(2),table.uip-st td:nth-child(2),.sttab td:nth-child(5),table.uip-st td:nth-child(5),.sttab td:nth-child(6),table.uip-st td:nth-child(6){grid-column:1/-1}
  .sttab td:nth-child(6),table.uip-st td:nth-child(6){font-size:12px;color:#64748b}
 }
+/* flow maps: tap to pin the highlight, details via the bottom bar */
+svg.bflow .fe,svg.bflow .elab,svg.bflow .fnode{transition:opacity .12s}
+svg.bflow.hl .fe{opacity:.06}
+svg.bflow.hl .fe.on{opacity:1;stroke-width:2.6}
+svg.bflow.hl .elab{opacity:.12}
+svg.bflow.hl .elab.on{opacity:1}
+svg.bflow.hl .fnode{opacity:.28}
+svg.bflow.hl .fnode.on{opacity:1}
+svg.bflow .fnode.sel rect:first-child{stroke:#2563eb;stroke-width:3}
+.uip-selbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,160%);display:flex;align-items:center;gap:10px;max-width:min(560px,94vw);background:#0f172a;color:#fff;border-radius:999px;padding:8px 8px 8px 18px;box-shadow:0 10px 30px rgba(15,23,42,.3);z-index:55;transition:transform .18s}
+.uip-selbar.on{transform:translate(-50%,0)}
+.uip-selbar .t{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.uip-selbar .go{border:0;background:#2563eb;color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.uip-selbar .x{border:0;background:rgba(255,255,255,.14);color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;line-height:1;cursor:pointer;flex:none}
 /* dense flow diagrams (overall map, sector maps): faint lines, focus on hover */
 svg.dense .fe{opacity:.16;stroke-width:1.3;transition:opacity .12s}
 svg.dense .fe.fnew{opacity:.62;stroke-width:2}
@@ -138,7 +152,7 @@ body.uip-one section[id^="sec-"]:not(.uip-show){display:none}
    <div class="home"><a href="./index.html">← ダッシュボード（業界の動き・掘り下げライブラリ・過去一覧）へ</a></div>
    <nav class="toc"><a href="#map">① 連動マップ</a><a href="#news">時事ニュース</a><a href="#company">企業分析</a><a href="#pred">今後起きそうなこと</a></nav></header><div class="note" style="margin:14px 0;font-size:12.5px;color:#475569;background:#f8fafc;border-left:3px solid #cbd5e1;padding:10px 12px;border-radius:8px"><b>収集・選定メモ（自動実行）</b>：主ソースは日経朝刊（10月10日付）紙面目次と同日付夕刊面をChromeで取得（見出し・リードの要約のみ、本文転載なし）。全32件が当日紙面掲載記事。テーマ上限：サイバー/情報漏洩3枠、AI・半導体投資4枠（上限4以内）。業種フロア：通信キャリアの当日ネタが薄いため「通信・サイバー」（本人確認・漏洩）で代替。製薬は当日ソース薄（第一三共の治験提携のみ）のため見送り。日英伊次期戦闘機（独参加論）は防衛枠充足のため見送り。大玉ニュースには生活者目線（コメ安・小麦値上げ・実質消費・マンション維持費・本人確認の手間）を併記。</div>
  <section id="map"><h2><span class="num">1</span>業界連動マップ（因果フロー）</h2>
-   <p class="lead">きょうの主要トピックの因果連鎖。色＝影響の符号、矢印＝波及の向き。<b>各ノードをタップすると関連ニュースをポップアップ表示</b>します。業界横断のマクロ文脈は<a href="./index.html#trend">ダッシュボードの「業界の動き(2026)」</a>を参照。</p>
+   <p class="lead">きょうの主要トピックの因果連鎖。色＝影響の符号、矢印＝波及の向き。<b>ノードをタップすると関係するつながりを光らせたまま固定し、下に出る「詳細を見る」で関連ニュースを表示</b>します。業界横断のマクロ文脈は<a href="./index.html#trend">ダッシュボードの「業界の動き(2026)」</a>を参照。</p>
    <div class="diagram"><svg viewBox="0 0 1290 744" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;min-width:980px" font-family="-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif">
 <defs>
 <marker id="ah_pos" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#16a34a"/></marker>

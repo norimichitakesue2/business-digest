@@ -321,7 +321,7 @@ def render_daily(d):
         _svg,flow_pops=build_svg(d["flow"], news)
         toc.append('<a href="#map">① 連動マップ</a>')
         secs.append(f'''<section id="map"><h2><span class="num">{num}</span>業界連動マップ（因果フロー）</h2>
-   <p class="lead">きょうの主要トピックの因果連鎖。色＝影響の符号、矢印＝波及の向き。<b>各ノードをタップすると関連ニュースをポップアップ表示</b>します。業界横断のマクロ文脈は<a href="./index.html#trend">ダッシュボードの「業界の動き(2026)」</a>を参照。</p>
+   <p class="lead">きょうの主要トピックの因果連鎖。色＝影響の符号、矢印＝波及の向き。<b>ノードをタップすると関係するつながりを光らせたまま固定し、下に出る「詳細を見る」で関連ニュースを表示</b>します。業界横断のマクロ文脈は<a href="./index.html#trend">ダッシュボードの「業界の動き(2026)」</a>を参照。</p>
    <div class="diagram">{_svg}</div>{LEGEND}</section>'''); num+=1
     toc.append(f'<a href="#news">時事ニュース</a>')
     secs.append(f'''<section id="news"><h2><span class="num">{num}</span>時事ニュース（全項目）</h2><p class="lead">見出しをクリックで、背景・サマリ・重要ポイント・今後の予測・勉強テーマを表示。{'（過去データのバックフィル版。フロー図・ポジ/ネガは当時未記録のため省略）' if backfill else ''}</p>{"".join(nitems)}</section>'''); num+=1
@@ -396,7 +396,7 @@ def render_index(outdir):
         master_section=f'''<section id="master"><h2><span class="num">1</span>いまの全体像（2026年）</h2>
    <p class="lead">最新のニュースまでを反映した「いまの業界地図」です。毎日上書きで更新され、常に最新版だけを表示します（その日だけの因果図は各日次の冒頭に掲載）。</p>
    <div class="subh">① 業界どうしのつながり（全体連動マップ）</div>
-   <p class="lead">色＝影響の符号、矢印＝波及の向き。<b>各ノードをタップすると詳細を表示</b>します。</p>
+   <p class="lead">色＝影響の符号、矢印＝波及の向き。<b>ノードをタップするとつながりを光らせたまま固定し、下に出る「詳細を見る」で詳細を表示</b>します。</p>
    <div class="diagram">{_msvg}</div>{LEGEND}
    <div class="subh" id="trend">② 業界ごとの見立て</div>
    <p class="lead">大分類ごとの2026年の文脈と、含まれる業界の判定（追い風／逆風）。業界名をタップすると業界構造マップの詳細へ移動します。</p>
@@ -899,7 +899,7 @@ def render_sectors(outdir):
 
         toc.append(f'<a href="#sec-{key}">{esc(name)}</a>')
         blocks.append(f'''<section id="sec-{key}"><h2><span class="num" style="background:{col}">◆</span>{esc(name)}</h2>
-   <p class="lead">{esc(s.get("lead",""))} 図のノードは<b>バリューチェーンの機能・工程（要素）</b>です。<b>各要素をタップ</b>すると、その工程に位置する<b>関連企業</b>と<b>関連ニュース</b>を表示します。</p>
+   <p class="lead">{esc(s.get("lead",""))} 図のノードは<b>バリューチェーンの機能・工程（要素）</b>です。<b>各要素をタップ</b>するとつながりを光らせたまま固定し、下に出る<b>「詳細を見る」</b>でその工程の<b>関連企業</b>と<b>関連ニュース</b>を表示します。</p>
    {_sumcard(sm)}{_relh}
    <div class="diagram">{svg}</div>{LEGEND}
    {f'<div class="secchips"><span class="secl">登場企業（{len(uniq)}社）:</span>{clist}</div>' if clist else ''}</section>''')
