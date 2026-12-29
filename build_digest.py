@@ -778,6 +778,7 @@ def merge_sectors_delta(data, outdir):
                     al=s.setdefault("meta",{}).setdefault(nid,{"companies":[],"aliases":[]}).setdefault("aliases",[])
                     if v[3] not in al: al.append(v[3])
                 v[2]=u[0] or v[2]; v[3]=u[1] or v[3]; v[4]=u[2] or v[4]
+                s.setdefault("meta",{}).setdefault(nid,{"companies":[],"aliases":[]})["updated"]=data.get("date_iso","")
     # 3) 既存セクターへのエッジ追加（重複はfrom/to/kindで判定）
     for k,edges in delta.get("add_edges",{}).items():
         s=bykey.get(k)
