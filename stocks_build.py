@@ -88,6 +88,8 @@ def merge_stocks(d, outdir):
         L[:] = [x for x in L if x["date"] != date]
         x = {k: v.get(k, "") for k in ("tone", "news", "drivers", "outlook", "up", "down", "watch")}
         x["date"] = date; L.append(x); L.sort(key=lambda z: z["date"]); nv += 1
+    for code, b in (S.get("biz") or {}).items():
+        if b: st["names"].setdefault(str(code), {})["biz"] = b
     nk = 0
     for code, k in (S.get("kpi") or {}).items():
         if not isinstance(k, dict): continue
@@ -219,7 +221,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sc h3{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.sc .cd{font-size:11.5px;color:var(--sub);font-weight:400}
 .px{font-size:12.5px;display:flex;gap:10px;flex-wrap:wrap;margin:2px 0 4px;font-variant-numeric:tabular-nums}
 .spark{width:100%;height:auto;display:block;margin:4px 0}.spark .ax{font-size:9px;fill:var(--sub)}.nochart{font-size:12px;color:var(--sub);padding:18px 0;text-align:center}
-.vw{font-size:12.5px;margin-top:6px}.vw div{margin:3px 0}.vw .k{font-size:11px;color:var(--sub);font-weight:600;margin-right:4px}
+.prof{font-size:12.5px;margin:6px 0 4px;padding:8px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;line-height:1.6}.prof div{margin:2px 0}.prof .k{display:inline-block;font-size:11px;color:#fff;background:#64748b;border-radius:4px;padding:0 6px;margin-right:6px;font-weight:600}.vw{font-size:12.5px;margin-top:6px}.vw div{margin:3px 0}.vw .k{font-size:11px;color:var(--sub);font-weight:600;margin-right:4px}
 .kpi{margin:6px 0}.kpirow{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:11px}.kpirow div{background:var(--chip);border-radius:8px;padding:4px 6px}.kpirow span{display:block;color:#64748b}.kpirow b{font-size:13px}
 .valu{margin-top:6px;font-size:12px}.valu summary{cursor:pointer;color:#1d4ed8;font-weight:600}.vrow{margin-top:6px}.vrow .k{display:block;font-weight:700;font-size:11px;color:#334155}.vs{font-size:12px;margin-top:2px}
 .gauge{margin-top:4px}.gbar{position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,#bfdbfe,#e2e8f0,#fecaca)}.gbar i{position:absolute;top:-3px;width:4px;height:14px;margin-left:-2px;background:#0f172a;border-radius:2px}.gl{display:flex;justify-content:space-between;font-size:10.5px;color:#64748b}
@@ -384,6 +386,25 @@ def _kpi_table(st):
             f'<tbody>{tr}</tbody></table></div>')
 
 
+def _profile(st, cd, nm, L, cos):
+    biz = nm.get("biz", "")
+    lens = ""
+    for name, meta in cos.items():
+        if str(meta.get("code", "")) == cd and meta.get("lens"):
+            lens = meta["lens"]; break
+    parts = []
+    if lens: parts.append(esc(lens.rstrip("。")) + "。")
+    if L:
+        parts.append(f'ダイジェストに{len(L)}回登場（初出{esc(L[0][0][5:].replace("-", "/"))}・直近{esc(L[-1][0][5:].replace("-", "/"))}）。')
+        last = L[-1][1]
+        if last: parts.append("直近の話題：" + esc(last[:90]))
+    if not biz and not parts: return ""
+    o = '<div class="prof">'
+    if biz: o += f'<div><span class="k">事業内容</span>{esc(biz)}</div>'
+    if parts: o += f'<div><span class="k">サマリ</span>{"".join(parts)}</div>'
+    return o + '</div>'
+
+
 def render_stocks(outdir):
     _NET["out"] = outdir; _NET["idx"] = None
     st = _load(outdir, "stocks.json", None)
@@ -442,10 +463,10 @@ def render_stocks(outdir):
                   f'<div class="sce"><div><div class="t up">▲ 上振れシナリオ</div>{esc(v.get("up", ""))}</div><div><div class="t dn">▼ 下振れシナリオ</div>{esc(v.get("down", ""))}</div></div>'
                   + (f'<div class="vw"><span class="k">次の注目</span>{esc(v.get("watch", ""))}</div>' if v.get("watch") else ""))
         unit = "$" if us else "円"
-        cards.append(f'<div class="card sc" id="s-{esc(cd)}" data-q="{esc(nm.get("name", ""))} {esc(cd)} {esc(nm.get("ind", ""))}" data-m="{"us" if us else "jp"}">'
+        cards.append(f'<div class="card sc" id="s-{esc(cd)}" data-q="{esc(nm.get("name", ""))} {esc(cd)} {esc(nm.get("ind", ""))} {esc(nm.get("biz", ""))}" data-m="{"us" if us else "jp"}">'
                      f'<h3><span>{esc(nm.get("name", cd))} <span class="cd">{esc(cd)}・{esc(nm.get("ind", ""))}</span>{_netlink(nm.get("name", ""), cd)}</span></h3>'
                      f'<div class="px"><span>{ser[-1][1]:,.1f}{unit}（{esc(ser[-1][0][5:])}）</span><span class="{_cls(r1)}">前日比 {_fmt(r1)}</span><span class="{_cls(r5)}">5日 {_fmt(r5)}</span><span class="{_cls(r20)}">{kn}日 {_fmt(r20)}</span></div>'
-                     f'{_kpi_block(st, cd, ser[-1][1], us)}{_chart(st, cd, L)}{vw}<ul class="evl">{"".join(evl)}</ul></div>')
+                     f'{_profile(st, cd, nm, L, cos)}{_kpi_block(st, cd, ser[-1][1], us)}{_chart(st, cd, L)}{vw}<ul class="evl">{"".join(evl)}</ul></div>')
     body = f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>株価×ニュース</title><style>{CSS}</style></head><body><div class="wrap">
 <div class="home"><a href="./index.html">← ダッシュボードへ戻る</a></div>

@@ -766,6 +766,18 @@ def merge_sectors_delta(data, outdir):
         for nid,v in nodes.items():
             if nid not in tgt:
                 tgt[nid]=v; nn+=1
+    # 2.5) 既存ノードの更新: update_nodes={"<key>":{"<nid>":[sent,見出し,補足]}}（続報は新ノードにせず代表ノードを更新）
+    for k,ups in delta.get("update_nodes",{}).items():
+        s=bykey.get(k)
+        if not s: continue
+        tgt=s.get("flow",{}).get("nodes",{})
+        for nid,u in ups.items():
+            if nid in tgt and isinstance(u,list) and len(u)>=3:
+                v=tgt[nid]
+                if u[1] and v[3]!=u[1]:
+                    al=s.setdefault("meta",{}).setdefault(nid,{"companies":[],"aliases":[]}).setdefault("aliases",[])
+                    if v[3] not in al: al.append(v[3])
+                v[2]=u[0] or v[2]; v[3]=u[1] or v[3]; v[4]=u[2] or v[4]
     # 3) 既存セクターへのエッジ追加（重複はfrom/to/kindで判定）
     for k,edges in delta.get("add_edges",{}).items():
         s=bykey.get(k)
