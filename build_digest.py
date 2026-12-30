@@ -384,7 +384,7 @@ def render_index(outdir):
      <a class="navcard" href="./stocks.html"><div class="nt">📈 株価×ニュース</div><div class="nd">ニュースが出た日の株価の反応（対日経の超過分）と、その後の値動き。銘柄ごとの上振れ・下振れシナリオ。</div><div class="na">株価の動きを見る →</div></a>
      <a class="navcard" href="./sectors.html"><div class="nt">🗺 業界構造マップ</div><div class="nd">分野別のバリューチェーン（上流→下流）と主要企業の結びつき。ノードから関連ニュースへ。</div><div class="na">構造マップを見る →</div></a>
      <a class="navcard" href="./companies.html"><div class="nt">🏢 企業分析ライブラリ</div><div class="nd">登場企業を集約。売上高・PER・PBR・ROE・時価総額＋今後の期待。並べ替え可。</div><div class="na">全{ncomp}社を見る →</div></a>
-     <a class="navcard" href="./predictions.html"><div class="nt">🔮 今後の予測マップ</div><div class="nd">「今後起きそうなこと」を確度×時間軸でマッピング。累積一覧つき。</div><div class="na">全{npred}件を見る →</div></a>
+     <a class="navcard" href="./predictions.html"><div class="nt">🔮 今後の予測マップ</div><div class="nd">これまでの予測を総合した見通しと、直近1週間の確度×時間軸マップ。累積一覧つき。</div><div class="na">全{npred}件を見る →</div></a>
      <a class="navcard" href="./deepdives.html"><div class="nt">🔎 掘り下げ：問いで追う論点</div><div class="nd">日々の掘り下げを「問い」ごとに束ね、いまの見立てと論点の推移を時系列で。検索つき。</div><div class="na">{_sg_n}本の問いを見る →</div></a>
      <a class="navcard" href="./updates.html"><div class="nt">🗓 更新ログ</div><div class="nd">毎日のダイジェストで何が追加・変化したか（業界の潮目・構造マップ・掘り下げ・予測）。</div><div class="na">日付順に追う →</div></a>
    </div></section>'''
@@ -501,6 +501,15 @@ CSS_EXTRA='''
  .parch[open]>summary::after{content:"▾"}
  .parch .pth{font-size:13.5px} .parch .pcnt{font-size:11.5px;color:#64748b;background:#f1f5f9;border-radius:20px;padding:2px 10px;font-weight:700}
  .parch .pbody{padding:4px 14px 12px}
+ .oall{background:#fff;border:1px solid #e2e8f0;border-left:5px solid #334155;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.75;color:#1e293b;margin-bottom:12px}
+ .ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+ .oc{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;font-size:12.8px;line-height:1.65;color:#1e293b}
+ .oc .oh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.oc .on{font-weight:800;font-size:14px}.oc .ost{font-size:11px;color:#64748b}
+ .cfbar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:#f1f5f9;margin:6px 0 8px}.cfbar i{display:block;height:100%}
+ .oc .ok{font-size:11px;font-weight:700;color:#475569;margin-top:8px}.oc .ol{margin:2px 0 0 1.1em;padding:0}.oc .ol li{margin:2px 0}.oc .ot{margin-top:2px}
+ .orc{margin-top:8px;font-size:11.5px}.orc summary{cursor:pointer;color:#1d4ed8;font-weight:600}.orc ul{margin:4px 0 0 1.1em;padding:0;color:#334155}.orc .od{color:#64748b;margin-right:6px}
+ .oupd{font-size:10.5px;color:#94a3b8;margin-top:6px;text-align:right}
+
  .navcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:13px}
  a.navcard{display:block;background:linear-gradient(135deg,#1e293b,#0f172a);color:#fff;border-radius:14px;padding:18px 20px;text-decoration:none}
  a.navcard:hover{box-shadow:0 6px 18px rgba(15,23,42,.18)} a.navcard .nt{font-weight:800;font-size:15px} a.navcard .nd{font-size:12px;color:#cbd5e1;margin-top:4px} a.navcard .na{font-size:12px;color:#93c5fd;margin-top:8px}
@@ -655,11 +664,44 @@ def render_predictions(outdir):
    <span class="conf" style="background:{pcol}1a;color:{pcol};border:1px solid {pcol}66">確度 {esc(p.get("conf","中"))}・{esc(p.get("horizon",pred_horizon(p["what"])))}</span>
    <div class="pwhat">{esc(p["what"])}</div><div class="pcomp">関連: {esc(p.get("comp","—"))}　<span style="color:#cbd5e1">{esc(p.get("date",""))}</span></div></div>''')
         arch.append(f'''<details class="parch"><summary style="border-left:5px solid {col}"><span class="pth">{esc(name)}</span><span class="pcnt">{len(items)}件</span></summary><div class="pbody">{"".join(rows)}</div></details>''')
+    # ---- 累積予測の総合見通し ----
+    op=os.path.join(outdir,"outlook.json")
+    ol=json.load(open(op,encoding="utf-8")) if os.path.exists(op) else {}
+    try: _nw=max(datetime.date.fromisoformat(x) for x in dates)
+    except Exception: _nw=datetime.date.today()
+    _t30=(_nw-datetime.timedelta(days=30)).isoformat()
+    ocards=[]
+    for name,info in themed:
+        ov=(ol.get("themes") or {}).get(name)
+        if not ov or not ov.get("view"): continue
+        items=info["items"]; col=info["col"]; n=len(items)
+        n30=sum(1 for p in items if p.get("date","")>=_t30)
+        cfc={c:sum(1 for p in items if p.get("conf")==c) for c in CF}
+        bar="".join(f'<i style="width:{cfc[c]*100/max(n,1):.1f}%;background:{cc[c]}"></i>' for c in CF)
+        firstd=min((p.get("date","") for p in items if p.get("date")),default="")
+        lines="".join(f"<li>{esc(x)}</li>" for x in ov.get("lines",[]))
+        rec=sorted(items,key=lambda p:p.get("date",""),reverse=True)[:3]
+        recs="".join(f'<li><span class="od">{esc(p.get("date","")[5:].replace("-","/"))}</span>{esc(p["what"][:70])}{"…" if len(p["what"])>70 else ""}</li>' for p in rec)
+        ocards.append(f'''<div class="oc" style="border-top:4px solid {col}"><div class="oh"><span class="on">{esc(name)}</span><span class="ost">累積{n}件・直近30日{n30}件・{esc(firstd[5:].replace("-","/"))}〜</span></div>
+  <div class="cfbar" title="確度 高{cfc["高"]}・中{cfc["中"]}・低{cfc["低"]}">{bar}</div>
+  <div class="ov">{esc(ov["view"])}</div>
+  {f'<div class="ok">繰り返し出ている筋</div><ul class="ol">{lines}</ul>' if lines else ''}
+  {f'<div class="ok">崩れるとしたら</div><div class="ot">{esc(ov["turn"])}</div>' if ov.get("turn") else ''}
+  {f'<div class="ok">確かめる時期</div><div class="ot">{esc(ov["check"])}</div>' if ov.get("check") else ''}
+  <details class="orc"><summary>直近の予測3件</summary><ul>{recs}</ul></details>
+  <div class="oupd">見通しの更新: {esc(ov.get("updated",""))}</div></div>''')
+    osec=""
+    if ocards:
+        osec=f'''<section><h2><span class="num">◎</span>これまでの予測を総合した見通し</h2>
+   <p class="lead">{len(preds)}件の予測（{esc(min(dates) if dates else "")}〜）をテーマごとに読み合わせ、繰り返し出てくる筋と、それが崩れる条件をまとめています。直近1週間の予測は下のマトリクスで見られます。棒は確度の構成（赤=高・橙=中・灰=低）。</p>
+   {f'<div class="oall">{esc(ol.get("overall",""))}<div class="oupd">更新: {esc(ol.get("updated",""))}</div></div>' if ol.get("overall") else ''}
+   <div class="ogrid">{"".join(ocards)}</div></section>'''
     body=f'''<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>今後の予測マップ｜ビジネスニュース・ダッシュボード</title><style>{CSS}{CSS_EXTRA}</style></head><body><div class="wrap">
  <header><div class="eyebrow">BUSINESS NEWS — OUTLOOK MAP</div><h1>今後の予測マップ</h1>
    <div class="sub">日次ダイジェストの「今後起きそうなこと」を集約。直近は確度×時間軸マトリクス、過去はテーマ別に集約（累積{len(preds)}件）</div>
    <div class="home"><a href="./index.html">← ダッシュボードへ戻る</a></div></header>
+ {osec}
  <section><h2><span class="num">◇</span>直近1週間の予測（確度 × 時間軸）</h2>
    <p class="lead">縦＝確度（高/中/低）、横＝時間軸（短期〜長期）。右上（高確度×短期）ほど注視度が高い予測です。表示は直近1週間の{len(recent)}件（各セル最大{CELLCAP}件、超過分はテーマ別アーカイブへ）。</p>
    {"".join(grid)}
@@ -999,6 +1041,16 @@ def update_stores(d,outdir):
                "summ":summ,"first":iso,"last":iso,"revenue":"—","per":"—","pbr":"—","roe":"—","outlook":""}
             comps.append(r); cidx[key]=r; cadd+=1
     json.dump(comps,open(cp,"w",encoding="utf-8"),ensure_ascii=False,indent=1)
+    # outlook.json: 累積予測の総合見通し（テーマ別、エージェントが更新）
+    op=os.path.join(outdir,"outlook.json")
+    ol=json.load(open(op,encoding="utf-8")) if os.path.exists(op) else {"overall":"","themes":{}}
+    od=d.get("outlook_delta") or {}
+    if od:
+        if od.get("overall"): ol["overall"]=od["overall"]; ol["updated"]=iso
+        for tname,tv in (od.get("themes") or {}).items():
+            cur=ol.setdefault("themes",{}).setdefault(tname,{})
+            cur.update({k:v for k,v in tv.items() if v}); cur["updated"]=iso
+        json.dump(ol,open(op,"w",encoding="utf-8"),ensure_ascii=False,indent=1)
     # predictions.json: accumulate (dedupe by leading text), newest first
     pp=os.path.join(outdir,"predictions.json")
     preds=json.load(open(pp,encoding="utf-8")) if os.path.exists(pp) else []
