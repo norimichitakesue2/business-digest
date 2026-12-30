@@ -39,7 +39,7 @@ def _netlink(name, code=None):
     except Exception:
         return ""
     return (f' <a class="netl" href="{html.escape(u)}" title="企業のつながり（network.html）で見る" style="font-size:11px;font-weight:400;text-decoration:none;'
-            f'border:1px solid #cbd5e1;border-radius:9px;padding:0 6px;color:#334155;white-space:nowrap;vertical-align:1px">🏢 つながり</a>') if u else ""
+            f'border:1px solid var(--line);border-radius:9px;padding:0 6px;color:var(--sub);white-space:nowrap;vertical-align:1px">🏢 つながり</a>') if u else ""
 
 def _p(o, n): return os.path.join(o, n)
 def _load(o, n, d):
@@ -221,9 +221,9 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .sc h3{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}.sc .cd{font-size:11.5px;color:var(--sub);font-weight:400}
 .px{font-size:12.5px;display:flex;gap:10px;flex-wrap:wrap;margin:2px 0 4px;font-variant-numeric:tabular-nums}
 .spark{width:100%;height:auto;display:block;margin:4px 0}.spark .ax{font-size:9px;fill:var(--sub)}.nochart{font-size:12px;color:var(--sub);padding:18px 0;text-align:center}
-.prof{font-size:12.5px;margin:6px 0 4px;padding:8px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;line-height:1.6}.prof div{margin:2px 0}.prof .k{display:inline-block;font-size:11px;color:#fff;background:#64748b;border-radius:4px;padding:0 6px;margin-right:6px;font-weight:600}.vw{font-size:12.5px;margin-top:6px}.vw div{margin:3px 0}.vw .k{font-size:11px;color:var(--sub);font-weight:600;margin-right:4px}
+.prof{font-size:12.5px;margin:6px 0 4px;padding:8px 10px;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:8px;line-height:1.6}.prof div{margin:2px 0}.prof .k{display:inline-block;font-size:11px;color:#fff;background:#64748b;border-radius:4px;padding:0 6px;margin-right:6px;font-weight:600}.vw{font-size:12.5px;margin-top:6px}.vw div{margin:3px 0}.vw .k{font-size:11px;color:var(--sub);font-weight:600;margin-right:4px}
 .kpi{margin:6px 0}.kpirow{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:11px}.kpirow div{background:var(--chip);border-radius:8px;padding:4px 6px}.kpirow span{display:block;color:#64748b}.kpirow b{font-size:13px}
-.valu{margin-top:6px;font-size:12px}.valu summary{cursor:pointer;color:#1d4ed8;font-weight:600}.vrow{margin-top:6px}.vrow .k{display:block;font-weight:700;font-size:11px;color:#334155}.vs{font-size:12px;margin-top:2px}
+.valu{margin-top:6px;font-size:12px}.valu summary{cursor:pointer;color:#1d4ed8;font-weight:600}@media (prefers-color-scheme:dark){.valu summary{color:#93c5fd}}.vrow{margin-top:6px}.vrow .k{display:block;font-weight:700;font-size:11px;color:var(--sub)}.vs{font-size:12px;margin-top:2px}
 .gauge{margin-top:4px}.gbar{position:relative;height:8px;border-radius:4px;background:linear-gradient(90deg,#bfdbfe,#e2e8f0,#fecaca)}.gbar i{position:absolute;top:-3px;width:4px;height:14px;margin-left:-2px;background:#0f172a;border-radius:2px}.gl{display:flex;justify-content:space-between;font-size:10.5px;color:#64748b}
 .chips{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}.vchip{font-size:11px;border-radius:9px;padding:1px 8px}#kt th[data-s]{cursor:pointer;text-decoration:underline dotted}#kt .cd{color:#94a3b8;font-size:11px}
 .sce{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.sce div{background:var(--chip);border-radius:8px;padding:6px 8px;font-size:12px}.sce .t{font-weight:700;font-size:11px}
